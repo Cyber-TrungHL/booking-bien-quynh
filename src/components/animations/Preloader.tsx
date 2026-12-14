@@ -52,23 +52,31 @@ export function Preloader({ progress, ready, onDone }: Props) {
     };
   }, [reduced]);
 
-  // Mở màn khi sẵn sàng
+  // Giữ onDone mới nhất trong ref để effect mở màn không bị chạy lại/huỷ giữa chừng khi App render lại
+  const doneRef = useRef(onDone);
   useEffect(() => {
-    if (!ready || shown < 100 || !root.current) return;
+    doneRef.current = onDone;
+  }, [onDone]);
+  const started = useRef(false);
+
+  // Mở màn khi sẵn sàng – chỉ chạy đúng một lần
+  useEffect(() => {
+    if (!ready || shown < 100 || !root.current || started.current) return;
+    started.current = true;
+    const finish = () => doneRef.current();
+    const el = root.current;
+    // Dự phòng: dù animation bị gián đoạn, preloader vẫn được gỡ bỏ
+    window.setTimeout(finish, 2500);
     if (reduced) {
-      gsap.to(root.current, { autoAlpha: 0, duration: 0.25, onComplete: onDone });
+      gsap.to(el, { autoAlpha: 0, duration: 0.25, onComplete: finish });
       return;
     }
-    const el = root.current;
-    const tl = gsap.timeline({ onComplete: onDone, delay: 0.1 });
+    const tl = gsap.timeline({ onComplete: finish, delay: 0.1 });
     tl.to(el.querySelector('.pl-content'), { y: -24, autoAlpha: 0, duration: 0.45, ease: 'power3.in' })
       .to(el.querySelector('.pl-left'), { xPercent: -101, duration: 0.9, ease: 'expo.inOut' }, '-=0.1')
       .to(el.querySelector('.pl-right'), { xPercent: 101, duration: 0.9, ease: 'expo.inOut' }, '<')
       .to(el.querySelectorAll('.pl-edge'), { autoAlpha: 0, duration: 0.3 }, '-=0.3');
-    return () => {
-      tl.kill();
-    };
-  }, [ready, shown, reduced, onDone]);
+  }, [ready, shown, reduced]);
 
   const wave = (fill: string) => (
     <svg viewBox="0 0 120 1000" preserveAspectRatio="none" className="pl-edge absolute top-0 h-full w-[60px]" aria-hidden>

@@ -16,66 +16,118 @@ import type { SceneKind } from '@/types/models';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Lớp nền hero vẽ bằng SVG – parallax nhiều lớp, không cần tải ảnh/video. */
+/** Thuyền nhỏ trên mặt biển. */
+function Boat({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M-22 0 H22 L15 8 H-15 Z" fill="#1e3a5f" />
+      <path d="M-14 0 H14 L10 4 H-10 Z" fill="#c2410c" />
+      <path d="M0 0 V-26 L13 -3 Z" fill="#fff" opacity=".95" />
+    </g>
+  );
+}
+
+/** Cây dừa đơn giản. */
+function Palm({ x, y, s = 1, flip = false }: { x: number; y: number; s?: number; flip?: boolean }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <path d="M0 0 C 6 -60 18 -110 40 -160" stroke="#8b5e34" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <g fill="#15803d" transform="translate(40 -160)">
+        <path d="M0 0 C -40 -30 -90 -20 -120 10 C -80 -5 -40 -2 0 0 Z" />
+        <path d="M0 0 C 30 -40 80 -45 115 -20 C 75 -25 35 -15 0 0 Z" />
+        <path d="M0 0 C -15 -45 -55 -70 -90 -70 C -55 -50 -25 -30 0 0 Z" fill="#16a34a" />
+        <path d="M0 0 C 45 -5 90 20 105 55 C 70 25 35 10 0 0 Z" fill="#16a34a" />
+        <path d="M0 0 C -35 10 -70 40 -75 75 C -50 40 -25 20 0 0 Z" />
+      </g>
+    </g>
+  );
+}
+
+/** Lớp nền hero ban ngày vẽ bằng SVG (ảnh minh hoạ) – parallax nhiều lớp, không cần tải ảnh/video. */
 function HeroScene() {
   return (
     <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
       <defs>
         <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#061a2e" />
-          <stop offset=".45" stopColor="#1d4f78" />
-          <stop offset=".72" stopColor="#e7889a" />
-          <stop offset="1" stopColor="#ffc58a" />
+          <stop offset="0" stopColor="#38bdf8" />
+          <stop offset=".45" stopColor="#7dd3fc" />
+          <stop offset=".75" stopColor="#d6f3ff" />
+          <stop offset="1" stopColor="#f0fbff" />
         </linearGradient>
         <radialGradient id="h-sun" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#fff3cf" />
-          <stop offset=".35" stopColor="#ffd38a" stopOpacity=".9" />
-          <stop offset="1" stopColor="#ff9f43" stopOpacity="0" />
+          <stop offset="0" stopColor="#fffbe8" />
+          <stop offset=".3" stopColor="#fff4c2" stopOpacity=".9" />
+          <stop offset="1" stopColor="#fff4c2" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="h-sea1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3b7fae" />
-          <stop offset="1" stopColor="#0b4a75" />
+        <linearGradient id="h-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#0e7490" />
+          <stop offset=".35" stopColor="#0891b2" />
+          <stop offset=".75" stopColor="#22d3ee" />
+          <stop offset="1" stopColor="#67e8f9" />
         </linearGradient>
-        <linearGradient id="h-sea2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0d5c8f" />
-          <stop offset="1" stopColor="#053456" />
+        <linearGradient id="h-shallow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#5eead4" stopOpacity=".1" />
+          <stop offset="1" stopColor="#99f6e4" stopOpacity=".9" />
         </linearGradient>
-        <linearGradient id="h-sea3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#063d63" />
-          <stop offset="1" stopColor="#021a2c" />
+        <linearGradient id="h-sand" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fdf6e3" />
+          <stop offset="1" stopColor="#f3e2bd" />
         </linearGradient>
-        <linearGradient id="h-shine" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe2a8" stopOpacity=".85" />
-          <stop offset="1" stopColor="#ffe2a8" stopOpacity="0" />
+        <linearGradient id="h-hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4d7c4f" />
+          <stop offset="1" stopColor="#2f5d3a" />
+        </linearGradient>
+        <linearGradient id="h-hill2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7aa7b8" />
+          <stop offset="1" stopColor="#5f8fa3" />
         </linearGradient>
       </defs>
       <rect className="hero-sky" width="1600" height="1000" fill="url(#h-sky)" />
       <g className="hero-sun">
-        <circle cx="1060" cy="600" r="330" fill="url(#h-sun)" style={{ transformOrigin: '1060px 600px', animation: 'sun-pulse 6s ease-in-out infinite' }} />
-        <circle cx="1060" cy="600" r="70" fill="#fff1cc" />
-        {Array.from({ length: 14 }).map((_, i) => (
-          <rect key={i} x="1058" y="330" width="4" height="150" rx="2" fill="#ffe7b0" opacity=".18" transform={`rotate(${i * (360 / 14)} 1060 600)`} />
-        ))}
+        <circle cx="1320" cy="170" r="210" fill="url(#h-sun)" style={{ transformOrigin: '1320px 170px', animation: 'sun-pulse 6s ease-in-out infinite' }} />
+        <circle cx="1320" cy="170" r="58" fill="#fffdf2" />
       </g>
-      <g className="hero-clouds" opacity=".5">
-        <ellipse cx="300" cy="260" rx="220" ry="22" fill="#fff" opacity=".25" />
-        <ellipse cx="760" cy="200" rx="160" ry="14" fill="#fff" opacity=".2" />
-        <ellipse cx="1350" cy="310" rx="200" ry="18" fill="#ffd9c0" opacity=".35" />
+      <g className="hero-clouds" fill="#fff">
+        <g opacity=".95">
+          <ellipse cx="260" cy="190" rx="120" ry="34" />
+          <ellipse cx="330" cy="170" rx="80" ry="44" />
+          <ellipse cx="200" cy="175" rx="60" ry="30" />
+        </g>
+        <g opacity=".85">
+          <ellipse cx="860" cy="130" rx="110" ry="28" />
+          <ellipse cx="910" cy="112" rx="70" ry="36" />
+        </g>
+        <g opacity=".75">
+          <ellipse cx="1080" cy="300" rx="90" ry="20" />
+          <ellipse cx="1120" cy="288" rx="55" ry="26" />
+        </g>
       </g>
+      {/* Núi xa & mũi đất hai bên vịnh */}
       <g className="hero-sea-far">
-        <path d="M0 640 Q 400 628 800 640 T 1600 640 V1000 H0 Z" fill="url(#h-sea1)" />
-        <rect x="1000" y="640" width="120" height="360" fill="url(#h-shine)" opacity=".7" />
-        <g fill="#061a2e" opacity=".85">
-          <path d="M310 650 l60 0 l-8 9 l-46 0 z M338 650 v-30 l18 26 z" />
-          <path d="M1290 655 l44 0 l-6 7 l-34 0 z M1310 655 v-22 l14 19 z" />
+        <path d="M560 548 C 680 500 780 470 900 505 C 980 480 1060 500 1140 548 Z" fill="url(#h-hill2)" opacity=".8" />
+        <rect y="545" width="1600" height="455" fill="url(#h-sea)" />
+        <path d="M1050 552 C 1180 470 1300 420 1440 450 C 1520 465 1580 500 1600 520 V600 C 1500 590 1380 585 1250 590 C 1160 585 1090 570 1050 552 Z" fill="url(#h-hill)" />
+        <path d="M1200 600 C 1260 560 1330 545 1400 560 L1430 600 Z" fill="#3f7249" />
+        <g opacity=".9">
+          <Boat x={720} y={600} s={0.7} />
+          <Boat x={860} y={640} s={0.85} />
+          <Boat x={1010} y={620} s={0.6} />
+          <Boat x={640} y={680} s={1} />
+          <Boat x={930} y={720} s={1.1} />
         </g>
       </g>
       <g className="hero-sea-mid">
-        <path d="M0 720 C 200 700 400 740 600 720 S 1000 700 1200 722 S 1500 735 1600 715 V1000 H0 Z" fill="url(#h-sea2)" />
+        <path d="M0 560 C 70 520 150 470 260 470 C 360 470 430 520 470 575 C 420 610 300 640 180 650 C 110 655 40 650 0 645 Z" fill="url(#h-hill)" />
+        <path d="M0 600 C 60 585 130 590 190 610 L170 660 L0 670 Z" fill="#3f7249" />
+        <path d="M0 700 C 300 720 620 760 960 800 C 1200 830 1420 840 1600 830 V1000 H0 Z" fill="url(#h-shallow)" />
       </g>
       <g className="hero-sea-near">
-        <path d="M0 820 C 260 790 520 850 800 815 S 1300 790 1600 830 V1000 H0 Z" fill="url(#h-sea3)" />
-        <path d="M0 820 C 260 790 520 850 800 815 S 1300 790 1600 830" stroke="#90E0EF" strokeOpacity=".35" strokeWidth="3" fill="none" />
+        <path d="M0 760 C 320 790 640 840 980 880 C 1220 905 1440 905 1600 890 V1000 H0 Z" fill="url(#h-sand)" />
+        <path d="M0 760 C 320 790 640 840 980 880 C 1220 905 1440 905 1600 890" stroke="#fff" strokeWidth="6" strokeOpacity=".9" fill="none" />
+        <path d="M0 745 C 320 775 640 822 980 862 C 1220 888 1440 888 1600 874" stroke="#fff" strokeWidth="3" strokeOpacity=".5" fill="none" />
+        <Palm x={90} y={980} s={1.25} />
+        <Palm x={210} y={995} s={0.95} flip />
+        <Palm x={1500} y={1000} s={1.15} flip />
       </g>
     </svg>
   );
@@ -144,7 +196,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-navy text-white" aria-label="Giới thiệu">
+    <section ref={root} className="relative h-[100svh] min-h-[680px] overflow-hidden bg-sky-200 text-ocean-deep" aria-label="Giới thiệu">
       <div className="hero-mask absolute inset-0">
         {hero.videoUrl ? (
           <video className="absolute inset-0 size-full object-cover" src={hero.videoUrl} autoPlay muted loop playsInline poster={hero.imageUrl || undefined} />
@@ -153,22 +205,22 @@ export function Hero() {
         ) : (
           <HeroScene />
         )}
-        {/* Animated gradient overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(3,43,68,.75),rgba(3,43,68,.15)_45%,rgba(255,159,67,.18))] bg-[length:200%_200%]" style={reduced ? undefined : { animation: 'shimmer 16s ease-in-out infinite alternate' }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent to-navy/70" />
-        <FloatingParticles />
+        {/* Lớp sáng phía trái giúp chữ dễ đọc trên nền trời */}
+        <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent md:via-white/20" />
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/50 to-transparent" />
+        <FloatingParticles className="opacity-60" />
       </div>
 
       <div className="hero-content relative z-10 flex h-full flex-col justify-center">
-        <div className="container-x pt-20">
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="eyebrow flex items-center gap-3 text-aqua">
-            <span className="h-px w-10 bg-aqua" /> {hero.eyebrow}
+        <div className="container-x pt-16 pb-24">
+          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="eyebrow flex items-center gap-3 text-ocean">
+            <span className="h-px w-10 bg-ocean" /> {hero.eyebrow}
           </motion.p>
-          <h1 className="mt-5 font-serif text-[clamp(3.6rem,13vw,11rem)] leading-[0.92] font-semibold tracking-tight">
-            <TextReveal text={hero.title} trigger="mount" delay={0.35} stagger={0.12} wordClassName="text-gradient" />
+          <h1 className="mt-4 font-serif text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.95] font-semibold tracking-tight text-ocean-deep drop-shadow-[0_2px_18px_rgba(255,255,255,0.6)]">
+            <TextReveal text={hero.title} trigger="mount" delay={0.35} stagger={0.12} />
           </h1>
-          <TextReveal as="p" text={hero.subtitle} trigger="mount" delay={0.8} stagger={0.035} className="mt-5 block max-w-2xl font-serif text-2xl text-white/95 italic sm:text-3xl" />
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }} className="mt-5 max-w-xl text-base leading-7 text-white/75">
+          <TextReveal as="p" text={hero.subtitle} trigger="mount" delay={0.8} stagger={0.035} className="mt-4 block max-w-2xl font-serif text-2xl text-ocean italic sm:text-3xl" />
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }} className="mt-4 max-w-xl text-base leading-7 font-medium text-ink/75">
             {hero.description}
           </motion.p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -180,14 +232,14 @@ export function Hero() {
               </Button>
             </Magnetic>
             <Magnetic className="hero-cta">
-              <Button asChild size="lg" variant="glass">
+              <Button asChild size="lg" className="bg-white text-ocean-deep shadow-soft hover:bg-white/90">
                 <Link to="/stays">{hero.secondaryCta}</Link>
               </Button>
             </Magnetic>
             <Magnetic className="hero-cta">
-              <button onClick={() => setVideo(true)} className="group flex items-center gap-3 rounded-full py-2 pr-4 pl-2 text-sm font-semibold text-white/90 transition hover:text-white" aria-label={hero.videoCta}>
-                <span className="relative grid size-12 place-items-center rounded-full bg-white/15 backdrop-blur">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-white/20" />
+              <button onClick={() => setVideo(true)} className="group flex items-center gap-3 rounded-full py-2 pr-4 pl-2 text-sm font-semibold text-ocean-deep transition hover:text-ocean" aria-label={hero.videoCta}>
+                <span className="relative grid size-12 place-items-center rounded-full bg-ocean text-white shadow-glow">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-ocean/30" />
                   <Play className="size-5 fill-white" />
                 </span>
                 {hero.videoCta}
@@ -197,10 +249,10 @@ export function Hero() {
         </div>
       </div>
 
-      <a href="#search" className="absolute bottom-28 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs tracking-[0.3em] text-white/70 uppercase md:flex" aria-label="Cuộn xuống">
+      <a href="#search" className="absolute bottom-24 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-xs tracking-[0.3em] text-ocean-deep/70 uppercase lg:flex" aria-label="Cuộn xuống">
         Cuộn
-        <span className="relative h-12 w-7 rounded-full border-2 border-white/50">
-          <motion.span className="absolute top-2 left-1/2 h-2.5 w-1 -translate-x-1/2 rounded-full bg-white" animate={reduced ? undefined : { y: [0, 14, 0], opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} />
+        <span className="relative h-12 w-7 rounded-full border-2 border-ocean-deep/40">
+          <motion.span className="absolute top-2 left-1/2 h-2.5 w-1 -translate-x-1/2 rounded-full bg-ocean-deep" animate={reduced ? undefined : { y: [0, 14, 0], opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1.8 }} />
         </span>
         <ChevronDown className="size-4" />
       </a>
@@ -216,8 +268,8 @@ export function HeroSearch() {
   return (
     <div id="search" className="relative z-20 -mt-16 scroll-mt-24 md:-mt-14">
       <div className="container-x">
-        <div className="rounded-[32px] bg-gradient-to-br from-ocean-deep via-[#064a77] to-ocean p-3 shadow-lift">
-          <SearchBox variant="glass" />
+        <div className="rounded-[32px] border border-white bg-white/95 p-3 shadow-lift backdrop-blur">
+          <SearchBox variant="solid" />
         </div>
       </div>
     </div>

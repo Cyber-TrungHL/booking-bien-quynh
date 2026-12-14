@@ -26,13 +26,13 @@ export const NAV_LINKS = [
   { to: '/stays', label: 'Lưu trú' },
   { to: '/restaurants', label: 'Ẩm thực' },
   { to: '/experiences', label: 'Trải nghiệm' },
-  { to: '/tours', label: 'Tour du lịch' },
+  { to: '/tours', label: 'Tour' },
   { to: '/blog', label: 'Cẩm nang' },
   { to: '/contact', label: 'Liên hệ' },
 ];
 
 /** Trang có hero tối toàn màn hình => navbar trong suốt khi ở đầu trang. */
-const DARK_HERO = [/^\/$/, /^\/about$/, /^\/explore$/];
+const DARK_HERO = [/^\/about$/, /^\/explore$/];
 
 function useScrolled(threshold = 40) {
   const [scrolled, setScrolled] = useState(false);
@@ -206,15 +206,15 @@ function Navbar() {
           <Logo light={light} className="[&_span>span:first-child]:text-[13px] sm:[&_span>span:first-child]:text-[15px]" />
         </Link>
         <nav className="mx-auto hidden xl:block" aria-label="Điều hướng chính">
-          <ul className="flex items-center gap-1">
-            {NAV_LINKS.map((l) => (
+          <ul className="flex items-center gap-0.5 2xl:gap-1">
+            {NAV_LINKS.filter((l) => l.to !== '/').map((l) => (
               <li key={l.to}>
                 <NavLink
                   to={l.to}
                   end={l.end}
                   className={({ isActive }) =>
                     cn(
-                      'relative rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors',
+                      'relative rounded-full px-3 py-2 text-[14px] font-semibold whitespace-nowrap transition-colors 2xl:px-3.5',
                       light ? 'text-white/85 hover:text-white' : 'text-ink/75 hover:text-ocean',
                       isActive && (light ? 'text-white' : 'text-ocean'),
                     )

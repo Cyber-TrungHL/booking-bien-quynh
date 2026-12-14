@@ -12,15 +12,15 @@ import { cn } from '@/utils/format';
 type Palette = { sky: [string, string, string]; sea: [string, string, string]; sun: string; glow: string; sand: string; ink: string };
 
 const PALETTES: Record<'dawn' | 'day' | 'dusk' | 'night', Palette> = {
-  dawn: { sky: ['#1b3a5c', '#f0a3a1', '#ffd29d'], sea: ['#2a6f97', '#0b4f75', '#032b44'], sun: '#ffe0a8', glow: '#ffb37a', sand: '#f2dcc0', ink: '#0d2a40' },
-  day: { sky: ['#5ec8e8', '#a8e4f2', '#e8f7fb'], sea: ['#00b4d8', '#0077b6', '#035a8a'], sun: '#fff5d6', glow: '#fff1b8', sand: '#f5e8d3', ink: '#0d3550' },
-  dusk: { sky: ['#3b2a5a', '#d9637a', '#ffae5e'], sea: ['#c0716b', '#5b3a63', '#21183a'], sun: '#ffcf7a', glow: '#ff9f43', sand: '#e9c9a6', ink: '#1f1430' },
+  dawn: { sky: ['#7cc6ea', '#ffd9c7', '#fff3e0'], sea: ['#4fb8dd', '#1f93c2', '#0e719c'], sun: '#fff4d1', glow: '#ffcfa6', sand: '#f8e8cf', ink: '#1e4b66' },
+  day: { sky: ['#38bdf8', '#9fe4f7', '#effbff'], sea: ['#2dd4e8', '#08a5c8', '#0485aa'], sun: '#fffbe6', glow: '#fff3c4', sand: '#fbf1dc', ink: '#164e63' },
+  dusk: { sky: ['#7a9be0', '#f7a9a0', '#ffd8a3'], sea: ['#e8a184', '#a3708d', '#56578a'], sun: '#fff0c2', glow: '#ffb46b', sand: '#f3d8b8', ink: '#3a2c4f' },
   night: { sky: ['#030d1a', '#08223a', '#123b5c'], sea: ['#0b2f4a', '#061e33', '#020c17'], sun: '#f5f1e0', glow: '#9cc9e8', sand: '#2a3a48', ink: '#020a12' },
 };
 
 const SCENE_TIME: Record<SceneKind, keyof typeof PALETTES> = {
-  sunrise: 'dawn', sunset: 'dusk', beach: 'day', village: 'dawn', boats: 'day', seafood: 'day', room: 'day', pool: 'day',
-  villa: 'dusk', aerial: 'day', night: 'night', market: 'dawn', camping: 'dusk', food: 'day', lagoon: 'dawn',
+  sunrise: 'dawn', sunset: 'dusk', beach: 'day', village: 'day', boats: 'day', seafood: 'day', room: 'day', pool: 'day',
+  villa: 'day', aerial: 'day', night: 'night', market: 'dawn', camping: 'day', food: 'day', lagoon: 'day',
 };
 
 function wavePath(y: number, amp: number, len: number, phase: number, w = 1600, h = 520) {

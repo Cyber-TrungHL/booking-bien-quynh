@@ -186,10 +186,10 @@ const PLANS = [
 export function Itineraries() {
   const [active, setActive] = useState(0);
   return (
-    <section className="bg-navy py-24 text-white" aria-labelledby="plan-title">
+    <section className="bg-gradient-to-br from-[#e0f7ff] via-white to-sand/50 py-24" aria-labelledby="plan-title">
       <div className="container-x grid gap-12 lg:grid-cols-2">
         <div className="lg:sticky lg:top-24 lg:h-[70svh]">
-          <SectionHeading light eyebrow="Gợi ý lịch trình" title={<span id="plan-title">Chọn nhịp chuyến đi của bạn</span>} description="Bắt đầu từ lịch trình mẫu, kéo thả để tuỳ chỉnh và ước tính chi phí trong Trip Planner." />
+          <SectionHeading eyebrow="Gợi ý lịch trình" title={<span id="plan-title">Chọn nhịp chuyến đi của bạn</span>} description="Bắt đầu từ lịch trình mẫu, kéo thả để tuỳ chỉnh và ước tính chi phí trong Trip Planner." />
           <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[28px] lg:block">
             <AnimatePresence mode="wait">
               <motion.div key={active} className="absolute inset-0" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
@@ -200,21 +200,21 @@ export function Itineraries() {
         </div>
         <ol className="space-y-6">
           {PLANS.map((p, i) => (
-            <motion.li key={p.id} onViewportEnter={() => setActive(i)} viewport={{ amount: 0.6 }} className={cn('rounded-[28px] border p-7 transition-colors duration-500', active === i ? 'border-turquoise/50 bg-white/8' : 'border-white/10')}>
+            <motion.li key={p.id} onViewportEnter={() => setActive(i)} viewport={{ amount: 0.6 }} className={cn('rounded-[28px] border p-7 transition-colors duration-500', active === i ? 'border-turquoise/60 bg-white shadow-lift' : 'border-line bg-white/60')}>
               <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-2xl bg-turquoise/15 text-turquoise">
+                <span className="grid size-12 place-items-center rounded-2xl bg-turquoise/15 text-ocean">
                   <p.icon />
                 </span>
-                <h3 className="font-serif text-3xl">{p.title}</h3>
+                <h3 className="font-serif text-3xl text-ocean-deep">{p.title}</h3>
               </div>
               <ul className="mt-5 space-y-3">
                 {p.steps.map((s) => (
-                  <li key={s} className="flex gap-3 text-white/80">
-                    <Clock className="mt-0.5 size-4 shrink-0 text-aqua" /> {s}
+                  <li key={s} className="flex gap-3 text-ink/75">
+                    <Clock className="mt-0.5 size-4 shrink-0 text-ocean" /> {s}
                   </li>
                 ))}
               </ul>
-              <Button asChild variant="glass" className="mt-6">
+              <Button asChild className="mt-6">
                 <Link to={`/trip-planner?template=${p.id}`}>Dùng lịch trình này</Link>
               </Button>
             </motion.li>

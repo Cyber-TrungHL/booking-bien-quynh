@@ -118,15 +118,14 @@ export function DestinationsRail() {
   );
 
   return (
-    <section ref={root} className="overflow-hidden bg-ocean-deep py-20 text-white lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0" aria-labelledby="dest-title">
+    <section ref={root} className="overflow-hidden bg-gradient-to-b from-[#e6f7fb] via-[#f2fbfd] to-pearl py-20 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:py-0" aria-labelledby="dest-title">
       <div className="container-x">
         <SectionHeading
-          light
           eyebrow="Địa điểm nổi bật"
           title={<span id="dest-title">Những khoảnh khắc chờ bạn ghé thăm</span>}
           description="Từ bình minh trên bờ kè đến phiên chợ cá buổi sớm – cuộn để khám phá."
           action={
-            <Button asChild variant="glass">
+            <Button asChild variant="outline">
               <Link to="/destinations">
                 Tất cả điểm đến <ArrowUpRight />
               </Link>
