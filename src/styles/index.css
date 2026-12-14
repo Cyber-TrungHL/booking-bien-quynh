@@ -16,9 +16,9 @@
   --color-muted: #5b6b7a;
   --color-line: #e3e9ef;
 
-  --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 
   --radius-xl2: 1.25rem;
   --radius-xl3: 1.75rem;
@@ -35,7 +35,11 @@
   --animate-wave: wave 12s linear infinite;
   --animate-border: border-spin 6s linear infinite;
 
-  @keyframes shimmer {
+  @keyframes hero-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+@keyframes shimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
   }
@@ -96,7 +100,13 @@
   body {
     @apply bg-pearl font-sans text-ink;
     overflow-x: hidden;
-    font-feature-settings: 'ss01', 'cv11';
+    letter-spacing: 0.005em;
+  }
+  /* Fraunces: bật trục SOFT để nét chữ mềm, bo tròn */
+  .font-serif {
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
   }
   ::selection {
     background: var(--color-turquoise);
@@ -107,7 +117,7 @@
     outline-offset: 2px;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+    @apply font-display;
   }
   img, svg, video {
     max-width: 100%;

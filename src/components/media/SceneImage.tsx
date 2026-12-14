@@ -1,6 +1,7 @@
 import { memo, useId, useState, type ReactNode } from 'react';
 import type { ImageRef, SceneKind } from '@/types/models';
 import { createRng } from '@/utils/id';
+import { photoCredit, photoFor, photoUrl } from '@/data/photos';
 import { cn } from '@/utils/format';
 
 /**
@@ -379,18 +380,36 @@ export function SceneImage({ image, scene, seed, alt, className, label = false, 
   const s = image?.scene ?? scene ?? 'beach';
   const sd = image?.seed ?? seed ?? 1;
   const title = alt ?? image?.alt ?? 'Ảnh minh hoạ biển Quỳnh';
-  const url = image?.url && !failed ? image.url : null;
+  // Ưu tiên: URL do CMS/đối tác nhập > ảnh chụp minh hoạ (Wikimedia Commons) > hình vẽ SVG
+  const photo = !image?.url ? photoFor(s, sd) : null;
+  const url = !failed ? (image?.url || (photo ? photoUrl(photo) : null)) : null;
   return (
     <div className={cn('relative overflow-hidden bg-aqua/30', className)}>
       {url ? (
-        <img src={url} alt={title} loading="lazy" decoding="async" onError={() => setFailed(true)} className={cn('absolute inset-0 size-full object-cover', imgClassName)} />
+        <img
+          src={url}
+          alt={photo ? `${title} (${photoCredit(photo)})` : title}
+          title={photo ? photoCredit(photo) : undefined}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          style={photo?.position ? { objectPosition: photo.position } : undefined}
+          className={cn('absolute inset-0 size-full object-cover', imgClassName)}
+        />
       ) : (
         <div className={cn('absolute inset-0', imgClassName)}>
           <MemoScene scene={s} seed={sd} title={title} />
         </div>
       )}
-      {label && !url && (
-        <span className="pointer-events-none absolute right-2 bottom-2 rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur">Ảnh minh hoạ</span>
+      {photo && url ? (
+        <span className="pointer-events-none absolute top-2 left-2 max-w-[75%] truncate rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur">
+          Ảnh minh hoạ · {photo.place}
+        </span>
+      ) : (
+        label &&
+        !url && (
+          <span className="pointer-events-none absolute right-2 bottom-2 rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-medium text-white/90 backdrop-blur">Ảnh minh hoạ</span>
+        )
       )}
     </div>
   );

@@ -14,7 +14,7 @@ export function Footer() {
   const cols = [
     { title: 'Khám phá', links: [['Giới thiệu biển Quỳnh', '/about'], ['Điểm đến', '/destinations'], ['Bản đồ khám phá', '/map'], ['Lập lịch trình', '/trip-planner']] },
     { title: 'Đặt dịch vụ', links: [['Lưu trú', '/stays'], ['Nhà hàng & hải sản', '/restaurants'], ['Trải nghiệm biển', '/experiences'], ['Tour du lịch', '/tours']] },
-    { title: 'Hỗ trợ', links: [['Cẩm nang', '/blog'], ['Câu hỏi thường gặp', '/faq'], ['Liên hệ', '/contact'], ['Trở thành đối tác', '/register?type=partner']] },
+    { title: 'Hỗ trợ', links: [['Cẩm nang', '/blog'], ['Câu hỏi thường gặp', '/faq'], ['Liên hệ', '/contact'], ['Trở thành đối tác', '/register?type=partner'], ['Nguồn ảnh', '/credits']] },
   ];
   return (
     <footer className="relative mt-24 bg-navy pt-28 text-white">

@@ -13,6 +13,9 @@ import { SceneImage } from '@/components/media/SceneImage';
 import { useCms } from '@/hooks/useData';
 import { useReducedMotion } from '@/hooks/useMotion';
 import type { SceneKind } from '@/types/models';
+import { photoById, photoCredit, photoUrl } from '@/data/photos';
+
+const HERO_PHOTO = photoById('quy-nhon-boat');
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -177,6 +180,8 @@ export function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [video, setVideo] = useState(false);
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const usingPhoto = !hero.videoUrl && !hero.imageUrl && !photoFailed;
 
   useGSAP(
     () => {
@@ -202,11 +207,20 @@ export function Hero() {
           <video className="absolute inset-0 size-full object-cover" src={hero.videoUrl} autoPlay muted loop playsInline poster={hero.imageUrl || undefined} />
         ) : hero.imageUrl ? (
           <img src={hero.imageUrl} alt="Biển Quỳnh" className="absolute inset-0 size-full object-cover" />
+        ) : !photoFailed ? (
+          <img
+            src={photoUrl(HERO_PHOTO)}
+            alt={photoCredit(HERO_PHOTO)}
+            onError={() => setPhotoFailed(true)}
+            fetchPriority="high"
+            className="hero-photo absolute inset-0 size-full object-cover"
+            style={{ objectPosition: '30% 60%', animation: reduced ? undefined : 'hero-zoom 24s ease-in-out infinite alternate' }}
+          />
         ) : (
           <HeroScene />
         )}
         {/* Lớp sáng phía trái giúp chữ dễ đọc trên nền trời */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/35 to-transparent md:via-white/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/45 to-transparent md:via-white/30" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/50 to-transparent" />
         <FloatingParticles className="opacity-60" />
       </div>
@@ -216,7 +230,7 @@ export function Hero() {
           <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.8 }} className="eyebrow flex items-center gap-3 text-ocean">
             <span className="h-px w-10 bg-ocean" /> {hero.eyebrow}
           </motion.p>
-          <h1 className="mt-4 font-serif text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.95] font-semibold tracking-tight text-ocean-deep drop-shadow-[0_2px_18px_rgba(255,255,255,0.6)]">
+          <h1 className="mt-4 font-serif text-[clamp(3.2rem,10vw,8.5rem)] leading-[0.95] font-medium text-ocean-deep drop-shadow-[0_2px_18px_rgba(255,255,255,0.6)]">
             <TextReveal text={hero.title} trigger="mount" delay={0.35} stagger={0.12} />
           </h1>
           <TextReveal as="p" text={hero.subtitle} trigger="mount" delay={0.8} stagger={0.035} className="mt-4 block max-w-2xl font-serif text-2xl text-ocean italic sm:text-3xl" />
@@ -256,6 +270,11 @@ export function Hero() {
         </span>
         <ChevronDown className="size-4" />
       </a>
+      {usingPhoto && (
+        <p className="absolute right-3 bottom-20 z-10 max-w-[70%] truncate rounded-full bg-black/30 px-3 py-1 text-[10px] text-white/90 backdrop-blur sm:bottom-24 sm:text-[11px]" title={photoCredit(HERO_PHOTO)}>
+          Ảnh minh hoạ · {HERO_PHOTO.place} · {HERO_PHOTO.author} ({HERO_PHOTO.license})
+        </p>
+      )}
       <OceanWaves />
       <Modal open={video} onOpenChange={setVideo} title="Video trải nghiệm biển Quỳnh" size="xl">
         <ExperienceFilm videoUrl={hero.videoUrl} />

@@ -26,6 +26,7 @@ const BlogPage = L(() => import('@/features/blog/BlogPage'));
 const BlogDetailPage = L(() => import('@/features/blog/BlogDetailPage'));
 const ContactPage = L(() => import('@/features/home/ContactPage'));
 const FaqPage = L(() => import('@/features/home/FaqPage'));
+const CreditsPage = L(() => import('@/features/home/CreditsPage'));
 const LoginPage = L(() => import('@/features/auth/LoginPage'));
 const RegisterPage = L(() => import('@/features/auth/RegisterPage'));
 const FavoritesPage = L(() => import('@/features/customer/FavoritesPage'));
@@ -97,6 +98,7 @@ export function AppRoutes() {
         <Route path="blog/:slug" element={<S C={BlogDetailPage} />} />
         <Route path="contact" element={<S C={ContactPage} />} />
         <Route path="faq" element={<S C={FaqPage} />} />
+        <Route path="credits" element={<S C={CreditsPage} />} />
         <Route path="login" element={<S C={LoginPage} />} />
         <Route path="register" element={<S C={RegisterPage} />} />
         <Route path="cart" element={<S C={CartPage} />} />
