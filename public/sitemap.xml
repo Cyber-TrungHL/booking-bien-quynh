@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ứng dụng dùng HashRouter: các route nằm sau dấu #. Địa chỉ GitHub Pages của dự án. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/</loc><priority>1.0</priority></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/stays</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/restaurants</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/tours</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/experiences</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/destinations</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/map</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/blog</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/about</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/faq</loc></url>
+  <url><loc>https://cyber-trunghl.github.io/booking-bien-quynh/#/contact</loc></url>
+</urlset>

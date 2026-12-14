@@ -1,0 +1,271 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ocean-deep: #032b44;
+  --color-ocean: #0077b6;
+  --color-turquoise: #00b4d8;
+  --color-aqua: #90e0ef;
+  --color-sand: #f5e8d3;
+  --color-sand-dark: #e8d3b0;
+  --color-sunset: #ff9f43;
+  --color-pearl: #fafafa;
+  --color-navy: #071c2c;
+  --color-ink: #0f2233;
+  --color-muted: #5b6b7a;
+  --color-line: #e3e9ef;
+
+  --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  --radius-xl2: 1.25rem;
+  --radius-xl3: 1.75rem;
+
+  --shadow-soft: 0 10px 30px -12px rgb(3 43 68 / 0.18);
+  --shadow-lift: 0 24px 60px -20px rgb(3 43 68 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 20px 50px -15px rgb(0 180 216 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wave: wave 12s linear infinite;
+  --animate-border: border-spin 6s linear infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -10px, 0); }
+  }
+  @keyframes wave {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes border-spin {
+    to { --border-angle: 360deg; }
+  }
+}
+
+/* Keyframes dùng trực tiếp qua style/arbitrary values */
+@keyframes wave {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes border-spin {
+  to { --border-angle: 360deg; }
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate3d(var(--dx, 20px), -110vh, 0); opacity: 0; }
+}
+@keyframes sun-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+  }
+  body {
+    @apply bg-pearl font-sans text-ink;
+    overflow-x: hidden;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: var(--color-turquoise);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 2px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  img, svg, video {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+  .glass {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.22);
+  }
+  .glass-light {
+    background: rgb(255 255 255 / 0.78);
+    backdrop-filter: blur(16px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(170%);
+    border-bottom: 1px solid rgb(3 43 68 / 0.06);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, #fff 10%, var(--color-aqua) 45%, var(--color-sand) 75%, var(--color-sunset) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-ocean {
+    background: linear-gradient(100deg, var(--color-ocean-deep), var(--color-ocean) 45%, var(--color-turquoise));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .animated-border {
+    position: relative;
+    isolation: isolate;
+  }
+  .animated-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--border-angle), transparent 20%, var(--color-turquoise), var(--color-sunset), transparent 80%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: var(--animate-border);
+    z-index: -1;
+  }
+  .skeleton {
+    background: linear-gradient(90deg, #eef2f6 25%, #f8fafc 50%, #eef2f6 75%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.22em] uppercase;
+  }
+  .prose-bq h2 {
+    @apply mt-10 mb-3 font-serif text-2xl font-semibold text-ocean-deep;
+  }
+  .prose-bq p {
+    @apply my-4 leading-8 text-ink/80;
+  }
+  .prose-bq ul {
+    @apply my-4 list-disc pl-6 leading-8 text-ink/80;
+  }
+  .prose-bq blockquote {
+    @apply my-6 rounded-2xl border-l-4 border-turquoise bg-aqua/15 px-5 py-4 text-sm text-ink/70 italic;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Leaflet */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+.bq-marker {
+  background: transparent;
+  border: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  box-shadow: var(--shadow-lift);
+}
+
+/* Giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* In ấn: phiếu xác nhận, lịch trình, báo cáo */
+@media print {
+  .no-print,
+  header,
+  nav,
+  footer,
+  .cursor-follower,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+  /* In nội dung trong modal: ẩn trang nền, trải modal ra toàn trang */
+  body:has(.print-modal) #root {
+    display: none !important;
+  }
+  body:has(.print-modal) [role='dialog'] {
+    position: static !important;
+    transform: none !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body:has(.print-modal) [role='dialog'] > div {
+    overflow: visible !important;
+  }
+  body:has(.print-modal) [role='dialog'] button {
+    display: none !important;
+  }
+}
