@@ -62,7 +62,7 @@ export default function AdminSettings() {
       <PageHeader
         eyebrow="UC41 · UC43 · UC44"
         title="Cấu hình hệ thống"
-        description="Thương hiệu, phí, chính sách, thanh toán demo, tính năng, SEO và quản lý dữ liệu."
+        description="Thương hiệu, phí, chính sách, thanh toán mô phỏng, tính năng, SEO và quản lý dữ liệu."
         actions={
           <Button onClick={save} loading={busy} disabled={!dirty}>
             <Save /> Lưu cấu hình
@@ -166,7 +166,7 @@ export default function AdminSettings() {
         <TabsContent value="payment">
           <div className="grid gap-6 xl:grid-cols-2">
             <Card>
-              <CardHeader title="Phương thức thanh toán demo" description="Tắt phương thức sẽ ẩn khỏi bước thanh toán." />
+              <CardHeader title="Phương thức thanh toán mô phỏng" description="Tắt phương thức sẽ ẩn khỏi bước thanh toán." />
               <div className="space-y-3 p-5">
                 {(Object.keys(s.paymentMethods) as PaymentMethod[]).map((k) => (
                   <div key={k}><Switch checked={s.paymentMethods[k]} onCheckedChange={(v) => patch({ paymentMethods: { ...s.paymentMethods, [k]: v } })} label={PAYMENT_METHOD_LABEL[k]} /></div>
@@ -277,10 +277,10 @@ function DataSection() {
       </Card>
       <Card className="border-red-200 p-6">
         <RotateCcw className="size-8 text-red-600" />
-        <h3 className="mt-3 font-bold text-ocean-deep">Đặt lại dữ liệu demo</h3>
-        <p className="mt-1 text-sm text-muted">Xoá mọi thay đổi và tạo lại bộ dữ liệu demo gốc.</p>
+        <h3 className="mt-3 font-bold text-ocean-deep">Đặt lại dữ liệu mẫu</h3>
+        <p className="mt-1 text-sm text-muted">Xoá mọi thay đổi và tạo lại bộ dữ liệu mẫu gốc.</p>
         <Button className="mt-4" variant="danger" onClick={() => setResetOpen(true)}>
-          <RotateCcw /> Reset Demo Data
+          <RotateCcw /> Đặt lại dữ liệu
         </Button>
       </Card>
 
@@ -306,12 +306,12 @@ function DataSection() {
       <ConfirmDialog
         open={resetOpen}
         onOpenChange={setResetOpen}
-        title="Đặt lại dữ liệu demo?"
+        title="Đặt lại dữ liệu mẫu?"
         danger
         loading={busy}
         confirmLabel="Đặt lại"
         onConfirm={() =>
-          run(() => resetDemoData(), 'Đã đặt lại dữ liệu demo. Đang tải lại…').then((ok) => {
+          run(() => resetDemoData(), 'Đã đặt lại dữ liệu mẫu. Đang tải lại…').then((ok) => {
             setResetOpen(false);
             if (ok) setTimeout(() => window.location.reload(), 600);
           })

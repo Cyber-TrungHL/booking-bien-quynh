@@ -118,7 +118,7 @@ export default function DestinationDetailPage() {
             </Reveal>
             {d.needsVerification && (
               <p className="mt-6 flex gap-2 text-sm text-amber-800">
-                <AlertTriangle className="size-4 shrink-0" /> Nội dung mô tả mang tính tham khảo cho bản demo; vui lòng kiểm chứng thông tin từ nguồn chính thống.
+                <AlertTriangle className="size-4 shrink-0" /> Nội dung mô tả mang tính tham khảo cho bản thử nghiệm; vui lòng kiểm chứng thông tin từ nguồn chính thống.
               </p>
             )}
           </div>

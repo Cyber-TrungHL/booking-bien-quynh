@@ -197,7 +197,7 @@ function CreatePartnerModal({ open, onOpenChange }: { open: boolean; onOpenChang
   const [kinds, setKinds] = useState<ServiceKind[]>(['stay']);
   const { register, handleSubmit, formState, reset } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { description: '' } });
   const submit = handleSubmit((v) =>
-    run(() => registerPartner({ ...v, password: 'Demo@123', serviceKinds: kinds }), 'Đã tạo hồ sơ đối tác (chờ duyệt). Mật khẩu demo: Demo@123').then((ok) => {
+    run(() => registerPartner({ ...v, password: 'Demo@123', serviceKinds: kinds }), 'Đã tạo hồ sơ đối tác (chờ duyệt). Mật khẩu mặc định: Demo@123').then((ok) => {
       if (ok) {
         reset();
         onOpenChange(false);

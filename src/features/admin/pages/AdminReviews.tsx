@@ -102,7 +102,7 @@ export default function AdminReviews() {
             </p>
             <p>{open.content}</p>
             <p className="text-xs text-muted">
-              {open.serviceName} · {open.bookingId ? `Booking ${open.bookingId}` : 'Đánh giá demo (không gắn booking)'}
+              {open.serviceName} · {open.bookingId ? `Booking ${open.bookingId}` : 'Đánh giá mẫu (không gắn booking)'}
             </p>
             {open.reportReason && <p className="rounded-xl bg-amber-50 p-3 text-amber-800">Lý do báo cáo: {open.reportReason}</p>}
             {open.reply && (

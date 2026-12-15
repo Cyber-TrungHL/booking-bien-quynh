@@ -9,7 +9,7 @@ import type { BlogPost, Destination, ExperienceCategory, PropertyType, SceneKind
 
 export const DEMO_CENTER = { lat: 19.13, lng: 105.725 };
 
-export const AREAS = ['Khu bãi tắm trung tâm (demo)', 'Khu làng chài (demo)', 'Khu bờ Bắc (demo)', 'Khu bờ Nam (demo)', 'Khu đồi phi lao (demo)'];
+export const AREAS = ['Khu bãi tắm trung tâm', 'Khu làng chài', 'Khu bờ Bắc', 'Khu bờ Nam', 'Khu đồi phi lao'];
 
 export const PROPERTY_SEEDS: { name: string; type: PropertyType; stars: number; scene: SceneKind }[] = [
   { name: 'Sóng Xanh Homestay', type: 'homestay', stars: 3, scene: 'room' },

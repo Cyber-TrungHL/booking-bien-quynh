@@ -162,7 +162,7 @@ export function BlogEditor() {
   const actor = useActor();
   const { busy, run } = useRun();
   const [edit, setEdit] = useState<Partial<BlogPost> | null>(null);
-  const blank = (): Partial<BlogPost> => ({ title: '', category: BLOG_CATEGORIES[0], excerpt: '', content: '## Tiêu đề mục\nNội dung đoạn văn…', author: 'Ban biên tập Biển Quỳnh (Demo)', readMinutes: 3, tags: [], cover: { scene: 'beach', seed: 950, alt: '' }, featured: false, status: 'draft', publishedAt: nowISO() });
+  const blank = (): Partial<BlogPost> => ({ title: '', category: BLOG_CATEGORIES[0], excerpt: '', content: '## Tiêu đề mục\nNội dung đoạn văn…', author: 'Ban biên tập Biển Quỳnh', readMinutes: 3, tags: [], cover: { scene: 'beach', seed: 950, alt: '' }, featured: false, status: 'draft', publishedAt: nowISO() });
   const save = () => {
     if (!edit?.title?.trim() || !edit.content?.trim()) return run(async () => { throw new Error('Vui lòng nhập tiêu đề và nội dung.'); });
     const words = edit.content.split(/\s+/).length;

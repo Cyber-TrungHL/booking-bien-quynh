@@ -133,7 +133,7 @@ export default function StaysPage() {
 
   return (
     <>
-      <PageHero eyebrow="Lưu trú" title="Tìm nơi nghỉ bên biển" description="Khách sạn, homestay, resort, villa, nhà nghỉ và căn hộ nghỉ dưỡng – dữ liệu demo." scene="pool" seed={21}>
+      <PageHero eyebrow="Lưu trú" title="Tìm nơi nghỉ bên biển" description="Khách sạn, homestay, resort, villa, nhà nghỉ và căn hộ nghỉ dưỡng – dữ liệu mẫu." scene="pool" seed={21}>
         <div className="mt-8 max-w-5xl">
           <SearchBox variant="glass" />
         </div>

@@ -52,7 +52,7 @@ export default function BookingSuccessPage() {
   if (data && !data.bookings.length) {
     return (
       <div className="container-x pt-32 pb-20">
-        <EmptyState title="Không tìm thấy đơn" description="Mã nhóm đơn không tồn tại hoặc đã bị xoá khỏi dữ liệu demo." action={<Button asChild><Link to="/">Về trang chủ</Link></Button>} />
+        <EmptyState title="Không tìm thấy đơn" description="Mã nhóm đơn không tồn tại hoặc đã bị xoá khỏi dữ liệu mẫu." action={<Button asChild><Link to="/">Về trang chủ</Link></Button>} />
       </div>
     );
   }

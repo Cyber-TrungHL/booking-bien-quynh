@@ -55,7 +55,7 @@ export default function RestaurantsPage() {
 
   return (
     <>
-      <PageHero eyebrow="Ẩm thực" title="Hương vị biển Quỳnh" description="Nhà hàng hải sản, quán ăn sáng địa phương và không gian ven biển – dữ liệu demo, đặt bàn trực tuyến." scene="seafood" seed={31} />
+      <PageHero eyebrow="Ẩm thực" title="Hương vị biển Quỳnh" description="Nhà hàng hải sản, quán ăn sáng địa phương và không gian ven biển – dữ liệu mẫu, đặt bàn trực tuyến." scene="seafood" seed={31} />
       <div className="container-x py-10">
         <div className="mb-6 flex flex-wrap items-end gap-3">
           <Input value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder="Tìm nhà hàng, món ăn…" className="h-10 w-full sm:w-64" aria-label="Tìm kiếm nhà hàng" />

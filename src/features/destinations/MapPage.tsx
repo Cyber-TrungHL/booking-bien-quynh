@@ -103,7 +103,7 @@ export default function MapPage() {
         <div>
           <p className="eyebrow text-ocean">Bản đồ</p>
           <h1 className="mt-2 font-serif text-3xl font-semibold text-ocean-deep sm:text-4xl">Khám phá trên bản đồ</h1>
-          <p className="mt-1 text-sm text-amber-800">Toạ độ các địa điểm là vị trí minh hoạ cho bản demo, không phải vị trí doanh nghiệp thật.</p>
+          <p className="mt-1 text-sm text-amber-800">Toạ độ các địa điểm là vị trí minh hoạ cho bản thử nghiệm, không phải vị trí doanh nghiệp thật.</p>
         </div>
         <div className="relative w-full sm:w-72">
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />

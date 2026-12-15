@@ -82,7 +82,7 @@ export default function LoginPage() {
       </form>
 
       <div className="mt-8 rounded-2xl border border-dashed border-turquoise/50 bg-aqua/10 p-4">
-        <p className="text-sm font-semibold text-ocean-deep">Đăng nhập nhanh tài khoản demo</p>
+        <p className="text-sm font-semibold text-ocean-deep">Đăng nhập nhanh tài khoản thử</p>
         <p className="text-xs text-muted">Mật khẩu chung: {DEMO_PASSWORD}</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-3">
           {DEMO_ACCOUNTS.map((a) => {

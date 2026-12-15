@@ -47,7 +47,7 @@ export function Journal() {
                       <Star key={k} className={cn('size-3.5', k < Math.round(data.avg) ? 'fill-dawn text-dawn' : 'text-ivory/30')} />
                     ))}
                   </span>
-                  <span className="mt-1 block">từ {data.count} đánh giá (demo)</span>
+                  <span className="mt-1 block">từ {data.count} đánh giá</span>
                 </span>
               </div>
             )}
@@ -92,7 +92,7 @@ export function Journal() {
                             ))}
                           </span>
                         </span>
-                        <span className="text-[11px] text-abyss/40">đánh giá demo</span>
+                        <span className="text-[11px] text-abyss/40">đánh giá mẫu</span>
                       </footer>
                     </motion.div>
                   ) : (

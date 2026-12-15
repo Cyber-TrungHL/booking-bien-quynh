@@ -59,7 +59,7 @@ export default function AdminDashboard() {
       <PageHeader
         eyebrow="Enterprise Admin"
         title="Tổng quan nền tảng"
-        description="Số liệu tổng hợp từ toàn bộ dữ liệu demo trong trình duyệt."
+        description="Số liệu tổng hợp từ toàn bộ dữ liệu mẫu trong trình duyệt."
         actions={
           <>
             <Button asChild variant="outline" size="sm">
@@ -109,7 +109,7 @@ export default function AdminDashboard() {
           </div>
         </Card>
         <Card>
-          <CardHeader title="Thống kê theo khu vực" description="GBV theo khu vực (demo)" />
+          <CardHeader title="Thống kê theo khu vực" description="GBV theo khu vực" />
           <div className="p-4">
             <BarsChart data={areaData} xKey="name" horizontal series={[{ key: 'total', name: 'GBV' }]} />
           </div>

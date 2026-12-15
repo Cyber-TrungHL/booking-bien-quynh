@@ -72,7 +72,7 @@ export default function AdminUsers() {
       <PageHeader
         eyebrow="UC32"
         title="Quản lý người dùng"
-        description="Khách hàng, nhân viên và tài khoản đối tác. Phân quyền chỉ mang tính demo."
+        description="Khách hàng, nhân viên và tài khoản đối tác. Phân quyền chỉ mang tính minh hoạ."
         actions={
           <Button variant="outline" size="sm" onClick={() => exportCSV('nguoi-dung.csv', (rows ?? []).map((u) => ({ id: u.id, ho_ten: u.fullName, email: u.email, dien_thoai: u.phone, vai_tro: ROLE_LABEL[u.role], trang_thai: u.status, ngay_tao: formatDate(u.createdAt) })))}>
             Xuất CSV
@@ -130,7 +130,7 @@ function UserDrawer({ user, onClose, onRole, busy, selfId }: { user: User | null
             {user.partnerId && <p><span className="text-muted">Mã đối tác:</span> {user.partnerId}</p>}
           </div>
           <div>
-            <h4 className="mb-2 text-sm font-bold text-ocean-deep">Phân quyền (demo)</h4>
+            <h4 className="mb-2 text-sm font-bold text-ocean-deep">Phân quyền</h4>
             <div className="flex gap-2">
               <NativeSelect value={role || user.role} onChange={(e) => setRole(e.target.value as RoleCode)} disabled={user.id === selfId} aria-label="Vai trò">
                 {ROLES.filter((r) => r.id !== 'guest').map((r) => (

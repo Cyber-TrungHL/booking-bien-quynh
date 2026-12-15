@@ -47,7 +47,7 @@ export function Badge({ tone = 'neutral', className, children, dot }: { tone?: B
 export function DemoBadge({ className }: { className?: string }) {
   return (
     <Badge tone="sand" className={cn('tracking-wide uppercase', className)}>
-      Demo
+      Mẫu
     </Badge>
   );
 }

@@ -102,7 +102,7 @@ export default function ExplorePage() {
       </section>
 
       <section className="container-x py-20">
-        <SectionHeading eyebrow="Bắt đầu từ đâu?" title="Mọi thứ bạn cần cho chuyến đi" description="Chọn một mục để bắt đầu – dữ liệu dịch vụ trên website là dữ liệu demo." />
+        <SectionHeading eyebrow="Bắt đầu từ đâu?" title="Mọi thứ bạn cần cho chuyến đi" description="Chọn một mục để bắt đầu – dữ liệu dịch vụ trên website là dữ liệu mẫu." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PILLARS.map((p, i) => (
             <Reveal key={p.to} delay={i * 0.06}>

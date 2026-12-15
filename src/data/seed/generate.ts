@@ -135,28 +135,28 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
   const customers: Customer[] = [];
   const partners: Partner[] = [];
 
-  users.push({ ...base, id: 'u_admin', email: 'admin@demo.local', passwordHash, fullName: 'Quản trị viên Demo', phone: '0900000001', role: 'admin', status: 'active', avatarSeed: 1, isDemo: true });
+  users.push({ ...base, id: 'u_admin', email: 'admin@demo.local', passwordHash, fullName: 'Quản trị viên', phone: '0900000001', role: 'admin', status: 'active', avatarSeed: 1, isDemo: true });
   users.push({ ...base, id: 'u_staff1', email: 'staff1@demo.local', passwordHash, fullName: 'Nhân viên vận hành 1', phone: '0900000002', role: 'staff', status: 'active', avatarSeed: 2, isDemo: true });
   users.push({ ...base, id: 'u_staff2', email: 'staff2@demo.local', passwordHash, fullName: 'Nhân viên vận hành 2', phone: '0900000003', role: 'staff', status: 'active', avatarSeed: 3, isDemo: true });
 
   const partnerNames = [
-    'Công ty Du lịch Biển Xanh (Demo)',
-    'Hộ kinh doanh Sóng Biển (Demo)',
-    'Lam Hải Hospitality (Demo)',
-    'Ẩm thực Gió Khơi (Demo)',
-    'Hợp tác xã Du lịch cộng đồng Làng Biển (Demo)',
-    'Bình Minh Resort Group (Demo)',
-    'Hải Đăng Travel (Demo)',
-    'Nhà hàng Ngư Phủ (Demo)',
-    'Homestay Gió Nồm (Demo)',
-    'Dịch vụ Thuyền Trăng (Demo)',
+    'Công ty Du lịch Biển Xanh',
+    'Hộ kinh doanh Sóng Biển',
+    'Lam Hải Hospitality',
+    'Ẩm thực Gió Khơi',
+    'Hợp tác xã Du lịch cộng đồng Làng Biển',
+    'Bình Minh Resort Group',
+    'Hải Đăng Travel',
+    'Nhà hàng Ngư Phủ',
+    'Homestay Gió Nồm',
+    'Dịch vụ Thuyền Trăng',
   ];
   partnerNames.forEach((name, i) => {
     const pid = `p_${pad(i + 1)}`;
     const uidv = `u_partner_${pad(i + 1)}`;
     const email = i === 0 ? 'partner@demo.local' : `partner${i + 1}@demo.local`;
     const status = i >= 8 ? 'pending' : 'approved';
-    users.push({ ...base, id: uidv, email, passwordHash, fullName: `Chủ cơ sở ${i + 1} (Demo)`, phone: `09110000${pad(i + 1)}`, role: 'partner', status: 'active', avatarSeed: 10 + i, partnerId: pid, isDemo: true });
+    users.push({ ...base, id: uidv, email, passwordHash, fullName: `Chủ cơ sở ${i + 1}`, phone: `09110000${pad(i + 1)}`, role: 'partner', status: 'active', avatarSeed: 10 + i, partnerId: pid, isDemo: true });
     partners.push({
       ...base,
       createdAt: at(addDays(today, i >= 8 ? -3 + i - 8 : -360 + i * 5), 10),
@@ -167,18 +167,18 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
       email,
       phone: `09110000${pad(i + 1)}`,
       address: `${AREAS[i % AREAS.length]}, Quỳnh Lưu, Nghệ An`,
-      taxCode: `DEMO-${pad(i + 1, 4)}`,
+      taxCode: `MST-${pad(i + 1, 4)}`,
       serviceKinds: i === 0 ? ['stay', 'restaurant', 'tour'] : i === 3 || i === 7 ? ['restaurant'] : i === 4 || i === 6 ? ['tour', 'stay'] : ['stay'],
       status,
       commissionRate: i === 0 ? 0.1 : DEFAULT_SETTINGS.defaultCommissionRate,
-      description: 'Đối tác demo phục vụ trình diễn nền tảng.',
-      bankInfoMasked: `Ngân hàng Demo ••••${pad(1000 + i * 37, 4)}`,
+      description: 'Đối tác mẫu phục vụ trình diễn nền tảng.',
+      bankInfoMasked: `Ngân hàng mô phỏng ••••${pad(1000 + i * 37, 4)}`,
     });
   });
 
   for (let i = 0; i < 50; i++) {
     const uidv = `u_cus_${pad(i + 1, 3)}`;
-    const fullName = i === 0 ? 'Khách Demo' : vnName(rng);
+    const fullName = i === 0 ? 'Khách Hàng Mẫu' : vnName(rng);
     const email = i === 0 ? 'customer@demo.local' : `khach${pad(i + 1, 3)}@demo.local`;
     const c = at(addDays(today, -360 + i * 6), 14);
     users.push({ ...base, createdAt: c, updatedAt: c, id: uidv, email, passwordHash, fullName, phone: `0987${pad(100000 + i * 731, 6)}`, role: 'customer', status: i === 49 ? 'locked' : 'active', avatarSeed: 100 + i, isDemo: true });
@@ -217,9 +217,9 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
       stars: ps.stars,
       shortDescription: `${ps.type === 'resort' ? 'Khu nghỉ dưỡng' : ps.type === 'villa' ? 'Biệt thự nghỉ dưỡng' : 'Nơi lưu trú'} cách biển khoảng ${distance}m, không gian thoáng đãng.`,
       description:
-        `${ps.name} là cơ sở lưu trú DEMO mô phỏng tại ${area}. Không gian được thiết kế mở, đón gió biển, phù hợp cho gia đình, cặp đôi và nhóm bạn. ` +
+        `${ps.name} là cơ sở lưu trú mô phỏng tại ${area}. Không gian được thiết kế mở, đón gió biển, phù hợp cho gia đình, cặp đôi và nhóm bạn. ` +
         'Từ đây bạn có thể đi bộ ra biển ngắm bình minh, ghé chợ cá buổi sớm và thưởng thức hải sản địa phương. Thông tin, giá và hình ảnh chỉ mang tính minh hoạ.',
-      address: `${area}, Quỳnh Lưu, Nghệ An (địa chỉ demo)`,
+      address: `${area}, Quỳnh Lưu, Nghệ An`,
       area,
       location: geo(rng),
       distanceToBeachM: distance,
@@ -229,8 +229,8 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
       checkOutTime: '12:00',
       childPolicy: 'Trẻ dưới 6 tuổi ở miễn phí khi dùng giường có sẵn. Phụ thu ăn sáng trẻ em theo cấu hình hệ thống.',
       cancellationPolicy: POLICIES[i % 4 === 3 && i > 10 ? 3 : i % 3],
-      phone: `0238 000 ${pad(100 + i, 3)} (demo)`,
-      email: `${slugify(ps.name)}@demo.local`,
+      phone: `0238 000 ${pad(100 + i, 3)}`,
+      email: `${slugify(ps.name)}@bienquynh.example`,
       status: 'active',
       moderation: i === 18 ? 'pending' : 'approved',
       featured: [0, 2, 4, 6, 12, 19].includes(i),
@@ -285,13 +285,13 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
   });
 
   const roomRates: RoomRate[] = [
-    { ...base, id: 'rate_peak_01', propertyId: 'prop_01', roomTypeId: null, name: 'Lễ hội biển (demo)', kind: 'peak', startDate: addDays(today, 40), endDate: addDays(today, 44), active: true },
-    { ...base, id: 'rate_hol_03', propertyId: 'prop_03', roomTypeId: null, name: 'Kỳ nghỉ dài (demo)', kind: 'holiday', startDate: addDays(today, 25), endDate: addDays(today, 27), active: true },
+    { ...base, id: 'rate_peak_01', propertyId: 'prop_01', roomTypeId: null, name: 'Lễ hội biển', kind: 'peak', startDate: addDays(today, 40), endDate: addDays(today, 44), active: true },
+    { ...base, id: 'rate_hol_03', propertyId: 'prop_03', roomTypeId: null, name: 'Kỳ nghỉ dài', kind: 'holiday', startDate: addDays(today, 25), endDate: addDays(today, 27), active: true },
   ];
   const roomInventory: RoomInventory[] = [
-    { ...base, id: 'inv_seed_1', roomTypeId: 'rt_01_1', propertyId: 'prop_01', date: addDays(today, 5), blocked: 1, adjustment: 0, stopSell: false, note: 'Bảo trì điều hoà (demo)' },
-    { ...base, id: 'inv_seed_2', roomTypeId: 'rt_01_2', propertyId: 'prop_01', date: addDays(today, 7), blocked: 0, adjustment: 0, stopSell: false, priceOverride: 990_000, note: 'Giá sự kiện (demo)' },
-    { ...base, id: 'inv_seed_3', roomTypeId: 'rt_02_1', propertyId: 'prop_02', date: addDays(today, 10), blocked: 0, adjustment: 0, stopSell: true, note: 'Đóng bán (demo)' },
+    { ...base, id: 'inv_seed_1', roomTypeId: 'rt_01_1', propertyId: 'prop_01', date: addDays(today, 5), blocked: 1, adjustment: 0, stopSell: false, note: 'Bảo trì điều hoà' },
+    { ...base, id: 'inv_seed_2', roomTypeId: 'rt_01_2', propertyId: 'prop_01', date: addDays(today, 7), blocked: 0, adjustment: 0, stopSell: false, priceOverride: 990_000, note: 'Giá sự kiện' },
+    { ...base, id: 'inv_seed_3', roomTypeId: 'rt_02_1', propertyId: 'prop_02', date: addDays(today, 10), blocked: 0, adjustment: 0, stopSell: true, note: 'Đóng bán' },
   ];
   rooms.find((r) => r.id === 'room_01_1_2')!.status = 'cleaning';
   rooms.find((r) => r.id === 'room_02_2_1')!.status = 'maintenance';
@@ -316,15 +316,15 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
       name: rs.name,
       cuisine: rs.cuisine,
       shortDescription: `${rs.cuisine} – không gian ven biển, phục vụ món địa phương.`,
-      description: `${rs.name} là nhà hàng DEMO mô phỏng chuyên ${rs.cuisine.toLowerCase()}. Thực đơn, giá và hình ảnh chỉ mang tính minh hoạ cho nền tảng.`,
-      address: `${area}, Quỳnh Lưu, Nghệ An (địa chỉ demo)`,
+      description: `${rs.name} là nhà hàng mô phỏng chuyên ${rs.cuisine.toLowerCase()}. Thực đơn, giá và hình ảnh chỉ mang tính minh hoạ cho nền tảng.`,
+      address: `${area}, Quỳnh Lưu, Nghệ An`,
       location: geo(rng),
       openTime: i === 3 || i === 10 ? '05:30' : '10:00',
       closeTime: i === 3 || i === 10 ? '13:00' : '22:00',
       priceFrom,
       priceTo: priceFrom + rng.int(20, 60) * 10_000,
       depositPerGuest: [50_000, 100_000, 0][i % 3],
-      phone: `0238 111 ${pad(100 + i, 3)} (demo)`,
+      phone: `0238 111 ${pad(100 + i, 3)}`,
       status: 'active',
       moderation: i === 14 ? 'pending' : 'approved',
       featured: i < 4 || i === 9,
@@ -371,14 +371,14 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
       kind: ts.kind,
       category: ts.category,
       shortDescription: `${ts.hours >= 24 ? '1 ngày' : `${ts.hours} giờ`} · tối đa ${ts.max} khách · khởi hành ${ts.time}`,
-      description: `${ts.name} là dịch vụ DEMO trong danh mục trải nghiệm của nền tảng. Nội dung mô phỏng chức năng đặt dịch vụ, không khẳng định dịch vụ đang được cung cấp thực tế tại địa phương.`,
+      description: `${ts.name} là dịch vụ mẫu trong danh mục trải nghiệm của nền tảng. Nội dung mô phỏng chức năng đặt dịch vụ, không khẳng định dịch vụ đang được cung cấp thực tế tại địa phương.`,
       durationHours: ts.hours,
       maxGuests: ts.max,
       priceAdult: ts.adult,
       priceChild: ts.child,
-      meetingPoint: 'Điểm hẹn sẽ được gửi khi xác nhận đơn (demo)',
+      meetingPoint: 'Điểm hẹn sẽ được gửi khi xác nhận đơn',
       conditions: ts.category === 'fishing_with_locals' ? 'Từ 12 tuổi trở lên, biết bơi, sức khoẻ tốt. Hoạt động phụ thuộc thời tiết.' : 'Phù hợp mọi lứa tuổi. Trẻ em dưới 12 tuổi đi cùng người lớn.',
-      includes: ['Hướng dẫn viên địa phương (demo)', 'Nước uống', 'Bảo hiểm du lịch (demo)'],
+      includes: ['Hướng dẫn viên địa phương', 'Nước uống', 'Bảo hiểm du lịch'],
       cancellationPolicy: POLICIES[i % 3],
       guideName: `HDV ${rng.pick(VN_FIRST)}`,
       location: geo(rng),
@@ -422,11 +422,11 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
     cp({ code: 'CUOITUAN7', name: 'Cuối tuần thảnh thơi', discountType: 'percent', value: 7, appliesTo: ['stay'] }),
     cp({ code: 'VIP500', name: 'Giảm 500K đơn lớn', discountType: 'amount', value: 500_000, minOrder: 5_000_000 }),
     cp({ code: 'LANDAU5', name: 'Lần đầu đặt dịch vụ', discountType: 'percent', value: 5, maxDiscount: 100_000 }),
-    cp({ code: 'DEMO100K', name: 'Mã demo 100K', discountType: 'amount', value: 100_000, minOrder: 300_000 }),
-    cp({ code: 'HETHAN2025', name: 'Mã đã hết hạn (demo)', discountType: 'percent', value: 20, startDate: addDays(today, -400), endDate: addDays(today, -30) }),
-    cp({ code: 'SAPMO', name: 'Mã chưa đến hạn (demo)', discountType: 'percent', value: 20, startDate: addDays(today, 30), endDate: addDays(today, 90) }),
-    cp({ code: 'HETLUOT', name: 'Mã đã hết lượt (demo)', discountType: 'amount', value: 150_000, usageLimit: 20, usedCount: 20 }),
-    cp({ code: 'TAMNGUNG', name: 'Mã đã tắt (demo)', discountType: 'percent', value: 30, active: false }),
+    cp({ code: 'GIAM100K', name: 'Giảm 100K', discountType: 'amount', value: 100_000, minOrder: 300_000 }),
+    cp({ code: 'HETHAN2025', name: 'Mã đã hết hạn', discountType: 'percent', value: 20, startDate: addDays(today, -400), endDate: addDays(today, -30) }),
+    cp({ code: 'SAPMO', name: 'Mã chưa đến hạn', discountType: 'percent', value: 20, startDate: addDays(today, 30), endDate: addDays(today, 90) }),
+    cp({ code: 'HETLUOT', name: 'Mã đã hết lượt', discountType: 'amount', value: 150_000, usageLimit: 20, usedCount: 20 }),
+    cp({ code: 'TAMNGUNG', name: 'Mã đã tắt', discountType: 'percent', value: 30, active: false }),
   ];
 
   /* ---------------- BOOKINGS ---------------- */
@@ -706,7 +706,7 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
     const svc = kind === 'stay' ? rng.pick(activeProps) : kind === 'restaurant' ? rng.pick(activeRests) : rng.pick(activeTours);
     const tpl = REVIEW_TEMPLATES[ri++ % REVIEW_TEMPLATES.length];
     const createdAt = at(addDays(today, -rng.int(5, 330)), 19);
-    reviews.push({ id: `rv_${pad(reviews.length + 1, 3)}`, bookingId: null, userId: null, authorName: vnName(rng), serviceKind: kind, serviceId: svc.id, partnerId: svc.partnerId, rating: tpl.rating, title: tpl.title, content: tpl.content, status: reviews.length === 97 ? 'reported' : 'published', reportReason: reviews.length === 97 ? 'Nội dung không liên quan (demo)' : null, isDemo: true, createdAt, updatedAt: createdAt });
+    reviews.push({ id: `rv_${pad(reviews.length + 1, 3)}`, bookingId: null, userId: null, authorName: vnName(rng), serviceKind: kind, serviceId: svc.id, partnerId: svc.partnerId, rating: tpl.rating, title: tpl.title, content: tpl.content, status: reviews.length === 97 ? 'reported' : 'published', reportReason: reviews.length === 97 ? 'Nội dung không liên quan' : null, isDemo: true, createdAt, updatedAt: createdAt });
   }
   reviews.slice(0, 18).forEach((rv, k) => {
     if (k % 2) return;
@@ -750,7 +750,7 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
       category: b.category,
       excerpt: b.excerpt,
       content: b.sections.map(([h, p]) => `## ${h}\n${p}`).join('\n\n') + '\n\n> Bài viết mang tính tham khảo, thông tin thực tế cần được kiểm chứng trước chuyến đi.',
-      author: 'Ban biên tập Biển Quỳnh (Demo)',
+      author: 'Ban biên tập Biển Quỳnh',
       readMinutes: 3 + (i % 5),
       tags: b.tags,
       cover: { scene: b.scene, seed: 800 + i, alt: `${b.title} – ảnh minh hoạ` },
@@ -762,7 +762,7 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
 
   const banners: Banner[] = [
     { ...base, id: 'bn_hero', placement: 'home_hero', title: 'BIỂN QUỲNH', subtitle: 'Một miền biển bình yên đang chờ bạn khám phá.', ctaLabel: 'Khám phá ngay', ctaLink: '/explore', image: { scene: 'sunrise', seed: 1, alt: 'Bình minh trên biển – ảnh minh hoạ' }, active: true, sortOrder: 0 },
-    { ...base, id: 'bn_cta', placement: 'home_cta', title: 'Mùa biển đã về', subtitle: 'Nhập mã BIENXANH10 để giảm 10% cho mọi dịch vụ (demo).', ctaLabel: 'Đặt ngay', ctaLink: '/stays', image: { scene: 'sunset', seed: 2, alt: 'Hoàng hôn – ảnh minh hoạ' }, active: true, sortOrder: 0 },
+    { ...base, id: 'bn_cta', placement: 'home_cta', title: 'Mùa biển đã về', subtitle: 'Nhập mã BIENXANH10 để giảm 10% cho mọi dịch vụ.', ctaLabel: 'Đặt ngay', ctaLink: '/stays', image: { scene: 'sunset', seed: 2, alt: 'Hoàng hôn – ảnh minh hoạ' }, active: true, sortOrder: 0 },
     { ...base, id: 'bn_promo', placement: 'promo_strip', title: 'Ưu đãi hè: giảm đến 300.000₫ với mã BIENXANH10', subtitle: '', ctaLabel: 'Xem ưu đãi', ctaLink: '/stays', image: { scene: 'beach', seed: 3, alt: '' }, active: true, sortOrder: 0 },
   ];
 
@@ -805,7 +805,7 @@ export function generateSeed(today: ISODate, passwordHash: string): SeedData {
   ];
 
   const auditLogs: AuditLog[] = [
-    { id: 'al_seed_1', createdAt: created, actorId: 'system', actorName: 'Hệ thống', actorRole: 'admin', action: 'seed', entity: 'database', entityId: null, note: `Khởi tạo dữ liệu demo v${SEED_VERSION}` },
+    { id: 'al_seed_1', createdAt: created, actorId: 'system', actorName: 'Hệ thống', actorRole: 'admin', action: 'seed', entity: 'database', entityId: null, note: `Khởi tạo dữ liệu mẫu v${SEED_VERSION}` },
   ];
 
   return {

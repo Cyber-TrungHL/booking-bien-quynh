@@ -39,7 +39,7 @@ export function RequireApprovedPartner({ children }: { children: ReactNode }) {
         <h2 className="mt-3 text-lg font-bold text-ocean-deep">Hồ sơ đối tác {partner.status === 'pending' ? 'đang chờ phê duyệt' : partner.status === 'rejected' ? 'đã bị từ chối' : 'đang bị tạm khoá'}</h2>
         <p className="mt-2 text-sm text-muted">
           {partner.status === 'pending'
-            ? 'Quản trị viên sẽ xem xét hồ sơ của bạn. Bạn có thể đăng nhập bằng tài khoản admin@demo.local để phê duyệt (demo).'
+            ? 'Quản trị viên sẽ xem xét hồ sơ của bạn. Bạn có thể đăng nhập bằng tài khoản admin@demo.local để phê duyệt.'
             : partner.rejectReason ?? 'Vui lòng liên hệ quản trị viên.'}
         </p>
       </div>

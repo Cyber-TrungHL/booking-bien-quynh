@@ -44,8 +44,8 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 const EMPTY: FormValues = {
-  name: '', type: 'homestay', stars: 3, shortDescription: '', description: '', address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An (địa chỉ demo)',
-  area: 'Khu bãi tắm trung tâm (demo)', lat: 19.13, lng: 105.725, distanceToBeachM: 200, seaView: true, amenityCodes: ['wifi', 'ac'],
+  name: '', type: 'homestay', stars: 3, shortDescription: '', description: '', address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An',
+  area: 'Khu bãi tắm trung tâm', lat: 19.13, lng: 105.725, distanceToBeachM: 200, seaView: true, amenityCodes: ['wifi', 'ac'],
   checkInTime: '14:00', checkOutTime: '12:00', childPolicy: 'Trẻ dưới 6 tuổi ở miễn phí khi dùng giường có sẵn.', cancellationPolicy: 'moderate',
   phone: '', email: '', scene: 'room', imageUrl: '',
 };
@@ -109,7 +109,7 @@ function PropertyForm({ property, onDone }: { property: Property | null; onDone:
         <Field label="Khu vực" required error={errors.area?.message}>{(id) => <Input id={id} {...register('area')} />}</Field>
       </FormGrid>
       <FormGrid cols={3}>
-        <Field label="Vĩ độ (lat)" error={errors.lat?.message} hint="Toạ độ minh hoạ (demo)">{(id) => <Input id={id} type="number" step="0.00001" {...register('lat', { valueAsNumber: true })} />}</Field>
+        <Field label="Vĩ độ (lat)" error={errors.lat?.message} hint="Toạ độ minh hoạ">{(id) => <Input id={id} type="number" step="0.00001" {...register('lat', { valueAsNumber: true })} />}</Field>
         <Field label="Kinh độ (lng)" error={errors.lng?.message}>{(id) => <Input id={id} type="number" step="0.00001" {...register('lng', { valueAsNumber: true })} />}</Field>
         <Field label="Khoảng cách tới biển (m)" error={errors.distanceToBeachM?.message}>{(id) => <Input id={id} type="number" min={0} {...register('distanceToBeachM', { valueAsNumber: true })} />}</Field>
       </FormGrid>

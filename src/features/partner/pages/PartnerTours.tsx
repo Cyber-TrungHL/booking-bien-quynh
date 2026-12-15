@@ -50,7 +50,7 @@ function TourFormModal({ tour, onDone }: { tour: Tour | null; onDone: () => void
     resolver: zodResolver(tourSchema),
     defaultValues: tour
       ? { ...tour, includes: tour.includes.join('\n'), scene: tour.cover.scene }
-      : { name: '', kind: 'experience', category: 'sunrise', shortDescription: '', description: '', durationHours: 3, maxGuests: 12, priceAdult: 300_000, priceChild: 150_000, meetingPoint: 'Điểm hẹn gửi khi xác nhận đơn (demo)', conditions: 'Phù hợp mọi lứa tuổi.', includes: 'Hướng dẫn viên\nNước uống', cancellationPolicy: 'moderate', guideName: '', scene: 'sunrise' },
+      : { name: '', kind: 'experience', category: 'sunrise', shortDescription: '', description: '', durationHours: 3, maxGuests: 12, priceAdult: 300_000, priceChild: 150_000, meetingPoint: 'Điểm hẹn gửi khi xác nhận đơn', conditions: 'Phù hợp mọi lứa tuổi.', includes: 'Hướng dẫn viên\nNước uống', cancellationPolicy: 'moderate', guideName: '', scene: 'sunrise' },
   });
   const submit = async (v: TourForm) => {
     try {

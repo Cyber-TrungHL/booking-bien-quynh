@@ -228,7 +228,7 @@ export function DashboardLayout({ area }: { area: 'partner' | 'admin' }) {
           </Button>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-ocean-deep">{area === 'partner' ? 'Trang quản lý đối tác' : 'Enterprise Admin'}</p>
-            <p className="hidden text-xs text-muted sm:block">Môi trường demo · dữ liệu lưu trên trình duyệt</p>
+            <p className="hidden text-xs text-muted sm:block">Môi trường thử nghiệm · dữ liệu lưu trên trình duyệt</p>
           </div>
           <NotificationBell area={area} />
           <Dropdown>

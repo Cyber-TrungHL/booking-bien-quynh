@@ -76,7 +76,7 @@ export default function MapView({ points, height = 520, activeId, focus, cluster
               </p>
               <p className="mt-0.5 text-sm font-bold text-ocean-deep">{p.title}</p>
               {p.subtitle && <p className="text-xs text-muted">{p.subtitle}</p>}
-              <p className="mt-1 text-[10px] text-amber-700">Vị trí minh hoạ (demo) – cần xác minh</p>
+              <p className="mt-1 text-[10px] text-amber-700">Vị trí minh hoạ – cần xác minh</p>
               <div className="mt-2 flex gap-3 text-xs font-semibold">
                 <Link to={p.link} className="text-ocean">
                   Xem chi tiết
@@ -100,7 +100,7 @@ export default function MapView({ points, height = 520, activeId, focus, cluster
         <FlyTo target={focus} />
       </MapContainer>
       <div className="pointer-events-none absolute bottom-3 left-3 z-[400] rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-amber-800 shadow">
-        Toạ độ minh hoạ cho bản demo – không phải vị trí doanh nghiệp thật
+        Toạ độ minh hoạ cho bản thử nghiệm – không phải vị trí doanh nghiệp thật
       </div>
     </div>
   );

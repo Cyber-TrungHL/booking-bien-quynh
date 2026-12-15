@@ -454,7 +454,7 @@ export default function TripPlannerPage() {
                   ))}
                 </ul>
               )}
-              <p className="mt-3 text-xs leading-5 text-muted">Ước tính dựa trên giá dịch vụ demo (lưu trú: giá phòng thấp nhất × số phòng × số đêm; nhà hàng & tour: giá/người). Chưa gồm phí, thuế và di chuyển.</p>
+              <p className="mt-3 text-xs leading-5 text-muted">Ước tính dựa trên giá dịch vụ mẫu (lưu trú: giá phòng thấp nhất × số phòng × số đêm; nhà hàng & tour: giá/người). Chưa gồm phí, thuế và di chuyển.</p>
               <div className="no-print mt-5 grid gap-2">
                 <Button onClick={save} loading={saving}>
                   <Save /> {user ? (draft.id ? 'Cập nhật lịch trình' : 'Lưu lịch trình') : 'Đăng nhập để lưu'}
@@ -505,7 +505,7 @@ export default function TripPlannerPage() {
         </div>
       </div>
 
-      <Modal open={!!picker} onOpenChange={(o) => !o && setPicker(null)} title={`Thêm vào ngày ${picker?.day ?? 1}`} description="Chọn từ dữ liệu điểm đến và dịch vụ demo." size="lg">
+      <Modal open={!!picker} onOpenChange={(o) => !o && setPicker(null)} title={`Thêm vào ngày ${picker?.day ?? 1}`} description="Chọn từ dữ liệu điểm đến và dịch vụ mẫu." size="lg">
         <div className="flex flex-wrap gap-2">
           {(['destination', 'stay', 'restaurant', 'tour'] as PickKind[]).map((k) => {
             const Icon = KIND_META[k].icon;

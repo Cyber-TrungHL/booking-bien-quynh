@@ -409,7 +409,7 @@ export default function CheckoutPage() {
                       {(id) => <Textarea id={id} rows={3} {...form.register('note')} />}
                     </Field>
                   </form>
-                  <p className="mt-3 text-xs text-muted">Đây là bản demo, vui lòng dùng dữ liệu thử nghiệm, không nhập thông tin cá nhân thật.</p>
+                  <p className="mt-3 text-xs text-muted">Đây là bản thử nghiệm, vui lòng dùng dữ liệu thử nghiệm, không nhập thông tin cá nhân thật.</p>
                 </Card>
               )}
 
@@ -480,7 +480,7 @@ export default function CheckoutPage() {
                     </ul>
                   </div>
                   <div className="mt-4">
-                    <Checkbox checked={accepted} onCheckedChange={setAccepted} label="Tôi đã đọc và đồng ý với chính sách huỷ, điều khoản sử dụng và hiểu rằng đây là website demo." />
+                    <Checkbox checked={accepted} onCheckedChange={setAccepted} label="Tôi đã đọc và đồng ý với chính sách huỷ, điều khoản sử dụng và hiểu rằng đây là website thử nghiệm." />
                   </div>
                 </Card>
               )}
@@ -524,7 +524,7 @@ export default function CheckoutPage() {
                         {method === 'card' && (
                           <div className="w-full max-w-xs rounded-2xl bg-gradient-to-br from-ocean-deep to-ocean p-5 text-white shadow-lift">
                             <p className="text-xs opacity-80">THẺ MÔ PHỎNG</p>
-                            <p className="mt-6 font-mono text-lg tracking-widest">•••• •••• •••• DEMO</p>
+                            <p className="mt-6 font-mono text-lg tracking-widest">•••• •••• •••• 0000</p>
                             <p className="mt-4 text-xs opacity-80">Không cần nhập số thẻ – kết quả theo kịch bản bên dưới</p>
                           </div>
                         )}
@@ -536,7 +536,7 @@ export default function CheckoutPage() {
                           </div>
                         )}
                         <dl className="text-sm">
-                          <dt className="text-muted">Nội dung (demo)</dt>
+                          <dt className="text-muted">Nội dung</dt>
                           <dd className="font-mono font-semibold">{idempotencyKey.slice(-8).toUpperCase()}</dd>
                           <dt className="mt-2 text-muted">Số tiền</dt>
                           <dd className="text-xl font-bold text-ocean-deep">{formatVND(scenario === 'partial' ? Math.round((combined?.total ?? 0) * 0.3) : combined?.total ?? 0)}</dd>

@@ -141,7 +141,7 @@ export default function BlogDetailPage() {
             <Share2 /> Chia sẻ
           </Button>
         </div>
-        <p className="mt-6 text-xs text-muted">Bài viết mang tính tham khảo cho bản demo; vui lòng kiểm chứng thông tin trước chuyến đi.</p>
+        <p className="mt-6 text-xs text-muted">Bài viết mang tính tham khảo cho bản thử nghiệm; vui lòng kiểm chứng thông tin trước chuyến đi.</p>
       </div>
 
       {data.related.length > 0 && (

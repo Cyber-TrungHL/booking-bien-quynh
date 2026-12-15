@@ -10,7 +10,7 @@ export default function CreditsPage() {
       <PageHero
         eyebrow="Ghi công"
         title="Nguồn ảnh"
-        description="Website demo dùng ảnh chụp có giấy phép tự do từ Wikimedia Commons làm ảnh minh hoạ. Các ảnh này KHÔNG chụp tại biển Quỳnh – nơi chụp thực tế được ghi rõ bên dưới."
+        description="Website thử nghiệm dùng ảnh chụp có giấy phép tự do từ Wikimedia Commons làm ảnh minh hoạ. Các ảnh này KHÔNG chụp tại biển Quỳnh – nơi chụp thực tế được ghi rõ bên dưới."
         scene="beach"
         seed={3}
       />

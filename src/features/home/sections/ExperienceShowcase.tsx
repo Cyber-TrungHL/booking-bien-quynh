@@ -138,7 +138,7 @@ export function ExperienceShowcase() {
             })}
           </ul>
         </Reveal>
-        <p className="mt-6 text-xs text-ivory/40">Dữ liệu trải nghiệm demo – lịch và giá lấy từ hệ thống đặt chỗ của nền tảng.</p>
+        <p className="mt-6 text-xs text-ivory/40">Dữ liệu trải nghiệm mẫu – lịch và giá lấy từ hệ thống đặt chỗ của nền tảng.</p>
       </div>
     </section>
   );

@@ -92,10 +92,10 @@ export const PAYMENT_STATUS_TONE: Record<PaymentStatus, BadgeTone> = {
 
 export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
   pay_at_property: 'Thanh toán tại cơ sở',
-  bank_transfer: 'Chuyển khoản ngân hàng (demo)',
-  vietqr: 'VietQR (demo)',
-  ewallet: 'Ví điện tử (demo)',
-  card: 'Thẻ thanh toán (demo)',
+  bank_transfer: 'Chuyển khoản ngân hàng',
+  vietqr: 'VietQR',
+  ewallet: 'Ví điện tử',
+  card: 'Thẻ thanh toán',
 };
 
 export const CANCELLATION_LABEL: Record<CancellationPolicy, string> = {

@@ -79,7 +79,7 @@ export default function PartnerSettings() {
             </Card>
             <Card className="flex gap-3 border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
               <Info className="mt-0.5 size-5 shrink-0" />
-              <p>Đây là môi trường demo: dữ liệu lưu trên trình duyệt, không lưu thông tin ngân hàng thật và không phát sinh giao dịch tài chính.</p>
+              <p>Đây là môi trường thử nghiệm: dữ liệu lưu trên trình duyệt, không lưu thông tin ngân hàng thật và không phát sinh giao dịch tài chính.</p>
             </Card>
           </div>
         </div>

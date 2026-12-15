@@ -194,7 +194,7 @@ export function ContactEditor() {
       <EditorShell title="Footer" previewTo="/" dirty={ft.dirty} busy={ft.busy} onSave={ft.save} onRestore={ft.restore}>
         <Field label="Giới thiệu ngắn">{(id) => <Textarea id={id} value={ft.draft.about} onChange={(e) => ft.update({ ...ft.draft, about: e.target.value })} />}</Field>
         <Field label="Bản quyền">{(id) => <Input id={id} value={ft.draft.copyright} onChange={(e) => ft.update({ ...ft.draft, copyright: e.target.value })} />}</Field>
-        <Field label="Tuyên bố miễn trừ (dữ liệu demo)">{(id) => <Textarea id={id} value={ft.draft.disclaimer} onChange={(e) => ft.update({ ...ft.draft, disclaimer: e.target.value })} />}</Field>
+        <Field label="Tuyên bố miễn trừ (dữ liệu mẫu)">{(id) => <Textarea id={id} value={ft.draft.disclaimer} onChange={(e) => ft.update({ ...ft.draft, disclaimer: e.target.value })} />}</Field>
       </EditorShell>
     </div>
   );

@@ -95,7 +95,7 @@ export default function PartnerDashboard() {
       <PageHeader
         eyebrow="Tổng quan"
         title={`Xin chào, ${partner?.businessName ?? 'đối tác'}`}
-        description="Hoạt động kinh doanh của bạn trên BOOKING BIỂN QUỲNH (dữ liệu demo)."
+        description="Hoạt động kinh doanh của bạn trên BOOKING BIỂN QUỲNH (dữ liệu mẫu)."
         actions={
           <div className="inline-flex rounded-full bg-ocean-deep/5 p-1" role="group" aria-label="Khoảng thời gian">
             {RANGES.map((r) => (

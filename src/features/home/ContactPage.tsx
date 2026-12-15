@@ -69,7 +69,7 @@ export default function ContactPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-xs text-muted">Thông tin liên hệ là dữ liệu demo, quản trị viên có thể chỉnh sửa trong CMS.</p>
+          <p className="mt-4 text-xs text-muted">Thông tin liên hệ là dữ liệu mẫu, quản trị viên có thể chỉnh sửa trong CMS.</p>
         </Reveal>
         <Reveal delay={0.1}>
           <Card className="p-6 md:p-8">

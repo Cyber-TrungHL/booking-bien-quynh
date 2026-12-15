@@ -53,7 +53,7 @@ function RestaurantForm({ restaurant, onDone }: { restaurant: Restaurant | null;
     resolver: zodResolver(restSchema),
     defaultValues: restaurant
       ? { ...restaurant, lat: restaurant.location.lat, lng: restaurant.location.lng, scene: restaurant.cover.scene, imageUrl: restaurant.cover.url ?? '' }
-      : { name: '', cuisine: 'Hải sản', shortDescription: '', description: '', address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An (địa chỉ demo)', lat: 19.13, lng: 105.725, openTime: '10:00', closeTime: '22:00', priceFrom: 80_000, priceTo: 400_000, depositPerGuest: 50_000, phone: '', scene: 'seafood', imageUrl: '' },
+      : { name: '', cuisine: 'Hải sản', shortDescription: '', description: '', address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An', lat: 19.13, lng: 105.725, openTime: '10:00', closeTime: '22:00', priceFrom: 80_000, priceTo: 400_000, depositPerGuest: 50_000, phone: '', scene: 'seafood', imageUrl: '' },
   });
   const submit = async (v: RestForm) => {
     try {
@@ -86,7 +86,7 @@ function RestaurantForm({ restaurant, onDone }: { restaurant: Restaurant | null;
         <Field label="Điện thoại" error={errors.phone?.message}>{(id) => <Input id={id} {...register('phone')} />}</Field>
         <Field label="Giờ mở cửa">{(id) => <Input id={id} type="time" {...register('openTime')} />}</Field>
         <Field label="Giờ đóng cửa" error={errors.closeTime?.message}>{(id) => <Input id={id} type="time" {...register('closeTime')} />}</Field>
-        <Field label="Đặt cọc / khách (demo)">{(id) => <Input id={id} type="number" step={10000} {...register('depositPerGuest', { valueAsNumber: true })} />}</Field>
+        <Field label="Đặt cọc / khách">{(id) => <Input id={id} type="number" step={10000} {...register('depositPerGuest', { valueAsNumber: true })} />}</Field>
         <Field label="Giá tham khảo từ">{(id) => <Input id={id} type="number" step={10000} {...register('priceFrom', { valueAsNumber: true })} />}</Field>
         <Field label="Giá tham khảo đến" error={errors.priceTo?.message}>{(id) => <Input id={id} type="number" step={10000} {...register('priceTo', { valueAsNumber: true })} />}</Field>
       </FormGrid>

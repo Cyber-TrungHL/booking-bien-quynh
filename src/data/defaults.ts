@@ -31,7 +31,7 @@ export const DEFAULT_SETTINGS: SystemSetting = {
   seo: {
     title: 'BOOKING BIỂN QUỲNH – Du lịch biển Quỳnh, Quỳnh Lưu, Nghệ An',
     description:
-      'Khám phá biển Quỳnh – Bãi Ngang Quỳnh Lưu, Nghệ An. Đặt nơi lưu trú, nhà hàng hải sản, tour và trải nghiệm biển (bản demo).',
+      'Khám phá biển Quỳnh – Bãi Ngang Quỳnh Lưu, Nghệ An. Đặt nơi lưu trú, nhà hàng hải sản, tour và trải nghiệm biển.',
     keywords: 'biển Quỳnh, Quỳnh Lưu, Nghệ An, du lịch biển, homestay, hải sản, booking',
   },
   updatedAt: '2026-01-01T00:00:00.000Z',
@@ -58,7 +58,7 @@ export const AMENITIES: Amenity[] = [
 
 export const PLATFORM_ADDONS: Omit<AddonService, 'createdAt' | 'updatedAt'>[] = [
   { id: 'ad_breakfast', propertyId: null, name: 'Bữa sáng hải sản', description: 'Bữa sáng địa phương cho mỗi khách', price: 90_000, unit: 'per_person', icon: 'Coffee', active: true },
-  { id: 'ad_transfer', propertyId: null, name: 'Đưa đón ga/bến xe', description: 'Xe đưa đón 1 chiều (demo)', price: 250_000, unit: 'per_booking', icon: 'Bus', active: true },
+  { id: 'ad_transfer', propertyId: null, name: 'Đưa đón ga/bến xe', description: 'Xe đưa đón 1 chiều', price: 250_000, unit: 'per_booking', icon: 'Bus', active: true },
   { id: 'ad_bbq', propertyId: null, name: 'Set BBQ tối bãi biển', description: 'Set nướng cho nhóm, bao gồm than & dụng cụ', price: 450_000, unit: 'per_booking', icon: 'Flame', active: true },
   { id: 'ad_bike', propertyId: null, name: 'Thuê xe đạp', description: 'Xe đạp dạo biển theo đêm lưu trú', price: 60_000, unit: 'per_night', icon: 'Bike', active: true },
   { id: 'ad_late', propertyId: null, name: 'Trả phòng muộn', description: 'Trả phòng muộn đến 15:00 (tuỳ tình trạng phòng)', price: 200_000, unit: 'per_booking', icon: 'Clock', active: true },
@@ -153,25 +153,25 @@ export const DEFAULT_CMS: CmsShape = {
     note: 'Nội dung giới thiệu mang tính mô tả chung. Các thông tin lịch sử, số liệu, địa danh hành chính cần được xác minh từ nguồn chính thống trước khi sử dụng thương mại.',
   } satisfies AboutContent,
   contact: {
-    hotline: '1900 0000 (demo)',
-    email: 'hello@bienquynh.demo',
-    address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An (địa chỉ demo)',
+    hotline: '1900 0000',
+    email: 'hello@bienquynh.example',
+    address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An',
     workingHours: '07:00 – 21:00 hằng ngày',
-    zalo: '0900 000 000 (demo)',
+    zalo: '0900 000 000',
   } satisfies ContactContent,
   footer: {
     about:
-      'BOOKING BIỂN QUỲNH là nền tảng demo giới thiệu du lịch và đặt dịch vụ tại vùng biển Quỳnh, Bãi Ngang Quỳnh Lưu, Nghệ An.',
+      'BOOKING BIỂN QUỲNH là nền tảng thử nghiệm giới thiệu du lịch và đặt dịch vụ tại vùng biển Quỳnh, Bãi Ngang Quỳnh Lưu, Nghệ An.',
     copyright: '© 2026 BOOKING BIỂN QUỲNH · Quynh Beach Booking',
     disclaimer:
-      'Toàn bộ cơ sở kinh doanh, giá, đánh giá và đơn đặt là DỮ LIỆU DEMO. Ảnh là ảnh minh hoạ. Thanh toán chỉ mô phỏng, không phát sinh giao dịch thật.',
+      'Toàn bộ cơ sở kinh doanh, giá, đánh giá và đơn đặt là DỮ LIỆU MẪU. Ảnh là ảnh minh hoạ. Thanh toán chỉ mô phỏng, không phát sinh giao dịch thật.',
   } satisfies FooterContent,
   faq: [
-    { q: 'Đây có phải website đặt dịch vụ thật không?', a: 'Không. Đây là bản demo trình diễn. Toàn bộ dữ liệu cơ sở kinh doanh, giá, đánh giá là dữ liệu mô phỏng và thanh toán không phát sinh giao dịch thật.' },
+    { q: 'Đây có phải website đặt dịch vụ thật không?', a: 'Không. Đây là bản thử nghiệm trình diễn. Toàn bộ dữ liệu cơ sở kinh doanh, giá, đánh giá là dữ liệu mô phỏng và thanh toán không phát sinh giao dịch thật.' },
     { q: 'Thời điểm nào đẹp nhất để đi biển Quỳnh?', a: 'Mùa hè (khoảng tháng 5 – tháng 8) thường là mùa tắm biển. Bạn nên theo dõi dự báo thời tiết và thông báo của chính quyền địa phương trước chuyến đi.' },
     { q: 'Tôi có thể huỷ đặt phòng không?', a: 'Có. Mỗi dịch vụ có chính sách huỷ riêng (Linh hoạt, Vừa phải, Nghiêm ngặt, Không hoàn tiền). Số tiền hoàn được tính tự động theo thời điểm huỷ.' },
     { q: 'Làm sao để áp dụng mã khuyến mãi?', a: 'Ở bước "Mã khuyến mãi" trong quy trình thanh toán, nhập mã (ví dụ BIENXANH10) và bấm Áp dụng. Hệ thống kiểm tra hạn dùng, lượt dùng và giá trị đơn tối thiểu.' },
-    { q: 'Dữ liệu của tôi được lưu ở đâu?', a: 'Trong bản demo, dữ liệu được lưu trên trình duyệt của bạn (IndexedDB). Bạn có thể xuất/nhập JSON hoặc đặt lại dữ liệu demo trong trang quản trị.' },
+    { q: 'Dữ liệu của tôi được lưu ở đâu?', a: 'Trong bản thử nghiệm, dữ liệu được lưu trên trình duyệt của bạn (IndexedDB). Bạn có thể xuất/nhập JSON hoặc đặt lại dữ liệu mẫu trong trang quản trị.' },
     { q: 'Tôi muốn trở thành đối tác thì làm thế nào?', a: 'Vào trang Đăng ký và chọn "Đăng ký đối tác". Hồ sơ sẽ ở trạng thái chờ duyệt cho đến khi quản trị viên phê duyệt.' },
     { q: 'Tắm biển có an toàn không?', a: 'Hãy tắm ở khu vực có người giám sát, không tắm khi có cảnh báo sóng lớn, không tắm sau khi ăn no hoặc uống rượu bia và luôn để mắt tới trẻ nhỏ.' },
   ] satisfies FaqItem[],

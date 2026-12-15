@@ -16,7 +16,7 @@ export function BookingReceipt({ booking, items }: { booking: Booking; items: Bo
           <LogoMark className="size-11" />
           <div>
             <p className="font-display text-sm font-extrabold tracking-[0.12em] text-ocean-deep">BOOKING BIỂN QUỲNH</p>
-            <p className="text-xs text-muted">Phiếu xác nhận đặt dịch vụ · Bản demo</p>
+            <p className="text-xs text-muted">Phiếu xác nhận đặt dịch vụ · Bản mô phỏng</p>
           </div>
         </div>
         <div className="text-right">

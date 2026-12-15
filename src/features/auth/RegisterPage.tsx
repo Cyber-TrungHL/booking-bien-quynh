@@ -143,7 +143,7 @@ export default function RegisterPage() {
           </>
         )}
         <div className="sm:col-span-2">
-          <Checkbox label="Tôi đồng ý với điều khoản sử dụng và hiểu đây là website demo." checked={agree} onCheckedChange={(on) => form.setValue('agree', on as true, { shouldValidate: true })} />
+          <Checkbox label="Tôi đồng ý với điều khoản sử dụng và hiểu đây là website thử nghiệm." checked={agree} onCheckedChange={(on) => form.setValue('agree', on as true, { shouldValidate: true })} />
           {errors.agree?.message && <p className="text-xs text-red-600">{errors.agree.message}</p>}
         </div>
         <Button type="submit" size="lg" className="sm:col-span-2" loading={busy}>

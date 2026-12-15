@@ -81,8 +81,8 @@ export default function ToursPage() {
         title={isExp ? 'Sống chậm cùng biển Quỳnh' : 'Tour khám phá biển Quỳnh'}
         description={
           isExp
-            ? 'Ngắm bình minh, theo chân ngư dân, câu cá, BBQ bãi biển, camping… – các trải nghiệm demo có lịch khởi hành và số chỗ thực tế trong hệ thống.'
-            : 'Tour ngắn ngày có hướng dẫn viên, lịch khởi hành cố định và giới hạn số khách – dữ liệu demo.'
+            ? 'Ngắm bình minh, theo chân ngư dân, câu cá, BBQ bãi biển, camping… – các trải nghiệm mẫu có lịch khởi hành và số chỗ thực tế trong hệ thống.'
+            : 'Tour ngắn ngày có hướng dẫn viên, lịch khởi hành cố định và giới hạn số khách – dữ liệu mẫu.'
         }
         scene={isExp ? 'sunrise' : 'boats'}
         seed={isExp ? 41 : 42}
