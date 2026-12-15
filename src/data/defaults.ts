@@ -96,6 +96,8 @@ export interface ContactContent {
   address: string;
   workingHours: string;
   zalo: string;
+  /** Link fanpage Facebook (vd: https://facebook.com/ten-trang hoặc https://m.me/ten-trang). Để trống = ẩn nút Messenger. */
+  messenger?: string;
 }
 
 export interface FooterContent {
@@ -158,6 +160,7 @@ export const DEFAULT_CMS: CmsShape = {
     address: 'Khu vực ven biển Quỳnh Lưu, Nghệ An',
     workingHours: '07:00 – 21:00 hằng ngày',
     zalo: '0900 000 000',
+    messenger: '',
   } satisfies ContactContent,
   footer: {
     about:

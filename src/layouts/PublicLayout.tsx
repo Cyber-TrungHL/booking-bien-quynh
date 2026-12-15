@@ -10,6 +10,7 @@ import { Drawer } from '@/components/ui/dialog';
 import { Dropdown, DropdownContent, DropdownItem, DropdownSeparator, DropdownTrigger } from '@/components/ui/primitives';
 import { SmoothScroll, useLenis } from '@/components/animations/SmoothScroll';
 import { ScrollProgress } from '@/components/animations/Effects';
+import { QuickContact } from '@/components/layout/QuickContact';
 import { Footer } from './Footer';
 import { useAuthStore } from '@/stores/authStore';
 import { useCartStore } from '@/stores/cartStore';
@@ -393,6 +394,7 @@ export function PublicLayout() {
         </AnimatePresence>
       </main>
       <Footer />
+      <QuickContact />
       <BottomNav />
     </SmoothScroll>
   );

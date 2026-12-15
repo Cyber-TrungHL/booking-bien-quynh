@@ -65,6 +65,10 @@
 }
 
 /* Keyframes dùng trực tiếp qua style/arbitrary values */
+@keyframes quick-contact-pulse {
+  0% { transform: scale(1); opacity: 0.45; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
 @keyframes wave-drift {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }

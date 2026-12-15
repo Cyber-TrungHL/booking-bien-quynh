@@ -184,9 +184,9 @@ export function ContactEditor() {
     <div className="space-y-6">
       <EditorShell title="Thông tin liên hệ" previewTo="/contact" dirty={c.dirty} busy={c.busy} onSave={c.save} onRestore={c.restore}>
         <div className="grid gap-4 sm:grid-cols-2">
-          {(['hotline', 'email', 'zalo', 'workingHours', 'address'] as const).map((k) => (
-            <Field key={k} label={{ hotline: 'Hotline', email: 'Email', zalo: 'Zalo', workingHours: 'Giờ làm việc', address: 'Địa chỉ' }[k]} className={k === 'address' ? 'sm:col-span-2' : ''}>
-              {(id) => <Input id={id} value={c.draft[k]} onChange={(e) => c.update({ ...c.draft, [k]: e.target.value })} />}
+          {(['hotline', 'email', 'zalo', 'messenger', 'workingHours', 'address'] as const).map((k) => (
+            <Field key={k} label={{ hotline: 'Hotline', email: 'Email', zalo: 'Zalo (số điện thoại)', messenger: 'Fanpage Facebook / Messenger (link)', workingHours: 'Giờ làm việc', address: 'Địa chỉ' }[k]} className={k === 'address' ? 'sm:col-span-2' : ''}>
+              {(id) => <Input id={id} value={c.draft[k] ?? ''} placeholder={k === 'messenger' ? 'https://facebook.com/ten-fanpage' : undefined} onChange={(e) => c.update({ ...c.draft, [k]: e.target.value })} />}
             </Field>
           ))}
         </div>
