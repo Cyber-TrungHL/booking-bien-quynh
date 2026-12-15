@@ -41,52 +41,6 @@ export function Magnetic({ children, strength = 0.35, className }: { children: R
   );
 }
 
-/* ========================= Cursor follower ========================= */
-export function CursorFollower() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
-  const desktop = useIsDesktop();
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    if (!desktop || reduced || !dot.current || !ring.current) return;
-    const dx = gsap.quickTo(dot.current, 'x', { duration: 0.12 });
-    const dy = gsap.quickTo(dot.current, 'y', { duration: 0.12 });
-    const rx = gsap.quickTo(ring.current, 'x', { duration: 0.45, ease: 'power3' });
-    const ry = gsap.quickTo(ring.current, 'y', { duration: 0.45, ease: 'power3' });
-    const r = ring.current;
-    const move = (e: PointerEvent) => {
-      dx(e.clientX);
-      dy(e.clientY);
-      rx(e.clientX);
-      ry(e.clientY);
-      const t = e.target as HTMLElement | null;
-      const interactive = !!t?.closest('a,button,[role=button],[data-cursor="hover"],input,select,textarea,label');
-      r.dataset.active = interactive ? '1' : '0';
-    };
-    const down = () => gsap.to(r, { scale: 0.8, duration: 0.15 });
-    const up = () => gsap.to(r, { scale: 1, duration: 0.3 });
-    window.addEventListener('pointermove', move, { passive: true });
-    window.addEventListener('pointerdown', down);
-    window.addEventListener('pointerup', up);
-    return () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerdown', down);
-      window.removeEventListener('pointerup', up);
-    };
-  }, [desktop, reduced]);
-  if (!desktop || reduced) return null;
-  return (
-    <>
-      <div ref={dot} className="cursor-follower pointer-events-none fixed top-0 left-0 z-[90] -mt-1 -ml-1 size-2 rounded-full bg-turquoise mix-blend-difference" aria-hidden />
-      <div
-        ref={ring}
-        className="cursor-follower pointer-events-none fixed top-0 left-0 z-[90] -mt-5 -ml-5 size-10 rounded-full border border-turquoise/60 transition-[width,height,margin,background-color,border-color] duration-300 data-[active='1']:-mt-8 data-[active='1']:-ml-8 data-[active='1']:size-16 data-[active='1']:border-sunset/70 data-[active='1']:bg-sunset/10"
-        aria-hidden
-      />
-    </>
-  );
-}
-
 /* ========================= Scroll progress ========================= */
 export function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null);

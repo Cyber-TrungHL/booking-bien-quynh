@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/dialog';
 import { Dropdown, DropdownContent, DropdownItem, DropdownSeparator, DropdownTrigger } from '@/components/ui/primitives';
 import { SmoothScroll, useLenis } from '@/components/animations/SmoothScroll';
-import { CursorFollower, ScrollProgress } from '@/components/animations/Effects';
+import { ScrollProgress } from '@/components/animations/Effects';
 import { Footer } from './Footer';
 import { useAuthStore } from '@/stores/authStore';
 import { useCartStore } from '@/stores/cartStore';
@@ -374,7 +374,6 @@ export function PublicLayout() {
     <SmoothScroll>
       <ScrollToTop />
       <ScrollProgress />
-      <CursorFollower />
       <a href="#main" className="sr-only z-[100] rounded-full bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Bỏ qua tới nội dung chính
       </a>

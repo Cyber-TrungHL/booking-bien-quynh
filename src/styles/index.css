@@ -276,7 +276,6 @@ html.reduce-motion *::after {
   header,
   nav,
   footer,
-  .cursor-follower,
   [data-sonner-toaster] {
     display: none !important;
   }
