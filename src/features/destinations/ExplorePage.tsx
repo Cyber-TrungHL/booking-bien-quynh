@@ -77,7 +77,7 @@ export default function ExplorePage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-ocean-deep/40 to-navy" />
         <FloatingParticles />
-        <div className="container-x relative pt-24">
+        <div className="container-x relative z-[2] pt-24 pb-32 lg:pb-40">
           <p className="eyebrow text-aqua">Khám phá</p>
           <h1 className="mt-4 max-w-4xl font-serif text-5xl leading-[1.02] font-semibold sm:text-7xl">
             <TextReveal text="Một ngày trọn vẹn bên biển Quỳnh" trigger="mount" />
@@ -98,7 +98,7 @@ export default function ExplorePage() {
             </div>
           </Reveal>
         </div>
-        <OceanWaves className="h-20" />
+        <OceanWaves />
       </section>
 
       <section className="container-x py-20">

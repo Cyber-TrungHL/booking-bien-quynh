@@ -65,6 +65,14 @@
 }
 
 /* Keyframes dùng trực tiếp qua style/arbitrary values */
+@keyframes wave-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes wave-bob {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, var(--wave-lift, -4px), 0); }
+}
 @keyframes wave {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }

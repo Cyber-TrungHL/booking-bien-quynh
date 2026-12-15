@@ -19,7 +19,7 @@ export function Footer() {
   return (
     <footer className="relative mt-24 bg-navy pt-28 text-white">
       <div className="absolute inset-x-0 top-0 h-24 -translate-y-[98%] overflow-hidden" aria-hidden>
-        <OceanWaves color="#071C2C" className="h-full" />
+        <OceanWaves color="#071C2C" variant="tonal" className="h-full" />
       </div>
       <div className="container-x grid gap-12 pb-12 lg:grid-cols-[1.3fr_2fr]">
         <div>

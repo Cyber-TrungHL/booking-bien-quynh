@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, CalendarDays, Compass, Minus, Plus, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { useReducedMotion } from '@/hooks/useMotion';
+import { OceanWaves } from '@/components/animations/Effects';
 import { useSearchStore } from '@/stores/uiStore';
 import { photoById, photoCredit, photoUrl, type StockPhoto } from '@/data/photos';
 import { addDays, todayISO } from '@/utils/date';
@@ -35,7 +36,7 @@ function KenBurns() {
           />
         </motion.div>
       </AnimatePresence>
-      <p className="absolute right-4 bottom-4 z-10 hidden max-w-[40%] truncate text-[10px] tracking-wide text-ivory/60 md:block" title={photoCredit(frame)}>
+      <p className="absolute top-24 right-4 z-10 hidden max-w-[40%] truncate text-[10px] tracking-wide text-ivory/60 md:block" title={photoCredit(frame)}>
         Ảnh minh hoạ · {frame.place} · {frame.author} ({frame.license})
       </p>
     </>
@@ -153,7 +154,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-r from-abyss/60 via-transparent to-transparent" />
       </div>
 
-      <div className="container-x flex flex-1 flex-col pt-32 pb-28 md:pb-10">
+      <div className="container-x relative z-[2] flex flex-1 flex-col pt-32 pb-24 md:pb-32 lg:pb-40">
         <motion.p {...fade(0.2)} className="flex items-center gap-3 text-[11px] font-medium tracking-[0.32em] text-ivory/80 uppercase">
           <span className="h-px w-10 bg-dawn" /> Bãi Ngang · Quỳnh Lưu · Nghệ An
         </motion.p>
@@ -188,6 +189,9 @@ export function Hero() {
           <QuickBookingBar />
         </motion.div>
       </div>
+
+      {/* Màu lớp đặc = nền ivory của section "Câu chuyện bản địa" ngay bên dưới. */}
+      <OceanWaves color="#f7f4ef" />
     </section>
   );
 }

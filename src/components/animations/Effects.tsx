@@ -258,22 +258,8 @@ export function FloatingParticles({ count = 22, className }: { count?: number; c
   );
 }
 
-/* ========================= Ocean wave SVG ========================= */
-export function OceanWaves({ className, color = '#FAFAFA' }: { className?: string; color?: string }) {
-  const reduced = useReducedMotion();
-  const layer = (opacity: number, dur: number, y: number, reverse = false) => (
-    <svg viewBox="0 0 2880 120" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-full w-[200%]" style={{ animation: reduced ? undefined : `wave ${dur}s linear infinite ${reverse ? 'reverse' : ''}`, transform: `translateY(${y}px)` }} aria-hidden>
-      <path d="M0 60 C 240 10 480 110 720 60 S 1200 10 1440 60 S 1920 110 2160 60 S 2640 10 2880 60 V120 H0 Z" fill={color} opacity={opacity} />
-    </svg>
-  );
-  return (
-    <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 h-24 overflow-hidden', className)} aria-hidden>
-      {layer(0.35, 22, 6, true)}
-      {layer(0.6, 16, 12)}
-      {layer(1, 11, 22, true)}
-    </div>
-  );
-}
+/* ========================= Ocean wave ========================= */
+export { OceanWaves } from './OceanWaves';
 
 /* ========================= Morphing blob ========================= */
 const BLOBS = [

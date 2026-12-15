@@ -32,7 +32,7 @@ export default function NotFoundPage() {
           </Button>
         </div>
       </div>
-      <OceanWaves className="absolute inset-x-0 bottom-0" />
+      <OceanWaves />
     </section>
   );
 }

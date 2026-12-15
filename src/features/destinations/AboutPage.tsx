@@ -46,13 +46,13 @@ export default function AboutPage() {
 
   return (
     <div ref={root}>
-      <section className="about-hero relative flex min-h-[88svh] items-end overflow-hidden bg-navy pb-28 text-white">
+      <section className="about-hero relative flex min-h-[88svh] items-end overflow-hidden bg-navy pb-28 text-white md:pb-40 lg:pb-48">
         <div className="about-hero-bg absolute inset-0 opacity-70">
           <SceneImage scene="sunrise" seed={3} className="size-full" label />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-navy/20" />
         <FloatingParticles />
-        <div className="container-x relative">
+        <div className="container-x relative z-[2]">
           <p className="eyebrow text-aqua">Giới thiệu</p>
           <h1 className="mt-4 max-w-4xl font-serif text-4xl leading-[1.08] font-semibold sm:text-6xl">
             <TextReveal text={about.title} trigger="mount" />
@@ -61,7 +61,7 @@ export default function AboutPage() {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">{about.intro}</p>
           </Reveal>
         </div>
-        <OceanWaves className="h-16" />
+        <OceanWaves />
       </section>
 
       <section className="container-x py-20 lg:py-28" aria-label="Câu chuyện biển Quỳnh">
