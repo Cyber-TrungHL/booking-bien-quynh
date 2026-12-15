@@ -3,7 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PageHero } from '@/components/layout/PageHero';
 import { usePageTitle } from '@/app/SeoManager';
-import { FaqSection } from './sections/Community';
+import { FaqSection } from './sections/Faq';
 
 export default function FaqPage() {
   usePageTitle('Câu hỏi thường gặp');

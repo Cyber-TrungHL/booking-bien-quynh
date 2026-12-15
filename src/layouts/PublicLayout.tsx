@@ -32,7 +32,10 @@ export const NAV_LINKS = [
 ];
 
 /** Trang có hero tối toàn màn hình => navbar trong suốt khi ở đầu trang. */
-const DARK_HERO = [/^\/about$/, /^\/explore$/];
+const DARK_HERO = [/^\/$/, /^\/about$/, /^\/explore$/];
+
+/** Mục hiển thị trên thanh điều hướng desktop ("Liên hệ" nằm trong menu di động và footer). */
+const DESKTOP_NAV = NAV_LINKS.filter((l) => l.to !== '/' && l.to !== '/contact');
 
 function useScrolled(threshold = 40) {
   const [scrolled, setScrolled] = useState(false);
@@ -207,7 +210,7 @@ function Navbar() {
         </Link>
         <nav className="mx-auto hidden xl:block" aria-label="Điều hướng chính">
           <ul className="flex items-center gap-0.5 2xl:gap-1">
-            {NAV_LINKS.filter((l) => l.to !== '/').map((l) => (
+            {DESKTOP_NAV.map((l) => (
               <li key={l.to}>
                 <NavLink
                   to={l.to}
@@ -240,6 +243,15 @@ function Navbar() {
           {user?.role === 'customer' && <CustomerBell light={light} />}
           <CartButton light={light} />
           <UserMenu light={light} />
+          <Link
+            to="/stays"
+            className={cn(
+              'ml-2 hidden h-10 items-center rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-colors lg:inline-flex',
+              light ? 'bg-ivory text-abyss hover:bg-dawn' : 'bg-abyss text-ivory hover:bg-lagoon',
+            )}
+          >
+            Đặt lịch ngay
+          </Link>
           <Button variant="ghost" size="icon" className={cn('xl:hidden', light && 'text-white hover:bg-white/10')} onClick={() => setOpen(true)} aria-label="Mở menu">
             <Menu />
           </Button>
