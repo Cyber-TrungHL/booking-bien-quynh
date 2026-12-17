@@ -15,6 +15,8 @@ interface CartState {
   remove: (id: string) => void;
   clear: () => void;
   setDirect: (item: NewCartItem | null) => void;
+  /** Thay mục đang thanh toán ngay (giữ nguyên id) sau khi khách chỉnh sửa */
+  replaceDirect: (item: CartItem) => void;
 }
 
 export const useCartStore = create<CartState>()(
@@ -32,6 +34,7 @@ export const useCartStore = create<CartState>()(
       remove: (id) => set((s) => ({ items: s.items.filter((i) => i.id !== id) })),
       clear: () => set({ items: [], directItem: null }),
       setDirect: (item) => set({ directItem: item ? ({ ...item, id: uid('ci') } as CartItem) : null }),
+      replaceDirect: (item) => set((s) => (s.directItem?.id === item.id ? { directItem: item } : s)),
     }),
     { name: 'bq.cart' },
   ),

@@ -1,6 +1,7 @@
 import { db } from '@/database/db';
 import type { Booking, BookingStatus, ISODate, Restaurant, RoomInventory, RoomType, Tour, TourSchedule } from '@/types/models';
-import { eachNight } from '@/utils/date';
+import type { CartItem, RestaurantCartItem, StayCartItem, TourCartItem } from '@/types/cart';
+import { eachNight, formatDate } from '@/utils/date';
 
 /** Trạng thái booking còn giữ tồn (phòng/chỗ). Huỷ/Từ chối/Không đến => tự hoàn tồn. */
 export const HOLDING_STATUSES: BookingStatus[] = ['Pending', 'Confirmed', 'CheckedIn'];
@@ -111,6 +112,88 @@ export function slotsFor(r: Pick<Restaurant, 'openTime' | 'closeTime'>): string[
 export async function restaurantCapacity(restaurantId: string): Promise<number> {
   const tables = await db.restaurantTables.where('restaurantId').equals(restaurantId).toArray();
   return tables.filter((t) => t.status !== 'inactive').reduce((s, t) => s + t.seats, 0);
+}
+
+/* ---------------- TỔNG NHU CẦU CỦA CẢ GIỎ ---------------- */
+
+export interface CartCapacityIssue {
+  /** Các mục trong giỏ cùng tranh một nguồn chỗ (loại phòng–đêm, lịch khởi hành, khung giờ nhà hàng). */
+  itemIds: string[];
+  message: string;
+}
+
+/**
+ * Cộng nhu cầu của mọi mục trong giỏ theo đúng đơn vị tồn:
+ * - Lưu trú: theo loại phòng và TỪNG ĐÊM (hai lượt ở không trùng đêm không cộng vào nhau).
+ * - Tour: theo lịch khởi hành.
+ * - Nhà hàng: theo nhà hàng + ngày + khung giờ.
+ * Trả về danh sách vi phạm (rỗng nếu đủ chỗ). Mục thiếu dữ liệu/không hợp lệ được bỏ qua –
+ * kiểm tra từng mục (`validateCartItem`) chịu trách nhiệm báo lỗi đó.
+ */
+export async function cartCapacityIssues(items: CartItem[]): Promise<CartCapacityIssue[]> {
+  const issues: CartCapacityIssue[] = [];
+
+  const stays = new Map<string, StayCartItem[]>();
+  const tours = new Map<string, TourCartItem[]>();
+  const tables = new Map<string, RestaurantCartItem[]>();
+  for (const item of items) {
+    if (item.kind === 'stay') {
+      if (!item.checkIn || !item.checkOut || item.checkOut <= item.checkIn) continue;
+      stays.set(item.roomTypeId, [...(stays.get(item.roomTypeId) ?? []), item]);
+    } else if (item.kind === 'tour') {
+      tours.set(item.scheduleId, [...(tours.get(item.scheduleId) ?? []), item]);
+    } else {
+      const key = `${item.restaurantId}|${item.date}|${item.time}`;
+      tables.set(key, [...(tables.get(key) ?? []), item]);
+    }
+  }
+
+  for (const [roomTypeId, list] of stays) {
+    const rt = await db.roomTypes.get(roomTypeId);
+    if (!rt) continue;
+    const from = list.reduce((m, i) => (i.checkIn < m ? i.checkIn : m), list[0].checkIn);
+    const to = list.reduce((m, i) => (i.checkOut > m ? i.checkOut : m), list[0].checkOut);
+    const days = await roomTypeAvailability(roomTypeId, from, to);
+    for (const day of days) {
+      const covering = list.filter((i) => i.checkIn <= day.date && i.checkOut > day.date);
+      const demand = covering.reduce((s, i) => s + i.rooms, 0);
+      if (demand > day.available) {
+        issues.push({
+          itemIds: covering.map((i) => i.id),
+          message: `${rt.name}: đêm ${formatDate(day.date)} chỉ còn ${day.available} phòng trống, nhưng giỏ hàng cần ${demand} phòng.`,
+        });
+        break; // một thông báo cho mỗi loại phòng là đủ để khách sửa
+      }
+    }
+  }
+
+  for (const [scheduleId, list] of tours) {
+    const schedule = await db.tourSchedules.get(scheduleId);
+    if (!schedule) continue;
+    const tour = await db.tours.get(schedule.tourId);
+    const remaining = Math.max(0, schedule.capacity - (await scheduleLoad(schedule)));
+    const demand = list.reduce((s, i) => s + i.adults + i.children, 0);
+    if (demand > remaining)
+      issues.push({
+        itemIds: list.map((i) => i.id),
+        message: `${tour?.name ?? 'Tour'} khởi hành ${formatDate(schedule.date)} lúc ${schedule.startTime} chỉ còn ${remaining} chỗ, nhưng giỏ hàng cần ${demand} chỗ.`,
+      });
+  }
+
+  for (const list of tables.values()) {
+    const { restaurantId, date, time } = list[0];
+    const r = await db.restaurants.get(restaurantId);
+    if (!r) continue;
+    const remaining = Math.max(0, (await restaurantCapacity(restaurantId)) - (await restaurantSlotLoad(restaurantId, date, time)));
+    const demand = list.reduce((s, i) => s + i.guests, 0);
+    if (demand > remaining)
+      issues.push({
+        itemIds: list.map((i) => i.id),
+        message: `${r.name} ngày ${formatDate(date)} lúc ${time} chỉ còn ${remaining} chỗ, nhưng giỏ hàng cần ${demand} chỗ.`,
+      });
+  }
+
+  return issues;
 }
 
 export async function restaurantSlotLoad(restaurantId: string, date: ISODate, time: string, excludeBookingId?: string): Promise<number> {

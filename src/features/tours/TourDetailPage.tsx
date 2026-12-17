@@ -6,6 +6,7 @@ import { Gallery } from '@/components/media/Gallery';
 import { FavoriteButton, RatingStars, TourCard } from '@/components/booking/ServiceCards';
 import { ReviewsList } from '@/components/booking/ReviewsList';
 import { PriceSummary } from '@/components/booking/PriceSummary';
+import { TourScheduleOptions } from '@/components/booking/BookingPickers';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, DemoBadge, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { Stepper } from '@/components/ui/form';
@@ -17,8 +18,8 @@ import { quoteCartItem, validateCartItem } from '@/services/bookingService';
 import { flyToCart } from '@/components/animations/celebrate';
 import { usePageTitle } from '@/app/SeoManager';
 import { CANCELLATION_LABEL, EXPERIENCE_CATEGORY_LABEL } from '@/constants/labels';
-import { formatDate, todayISO, weekdayShort } from '@/utils/date';
-import { cn, formatVND } from '@/utils/format';
+import { formatDate, nowHHmm, todayISO } from '@/utils/date';
+import { formatVND } from '@/utils/format';
 import type { TourCartItem } from '@/types/cart';
 import type { ImageRef, SceneKind } from '@/types/models';
 import type { MapPoint } from '@/components/maps/MapView';
@@ -26,10 +27,6 @@ import type { MapPoint } from '@/components/maps/MapView';
 const MapView = lazy(() => import('@/components/maps/MapView'));
 
 const EXTRA_SCENES: SceneKind[] = ['beach', 'boats', 'sunrise', 'village'];
-
-function nowHHmm(): string {
-  return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-}
 
 export default function TourDetailPage() {
   const { slug } = useParams();
@@ -219,32 +216,7 @@ export default function TourDetailPage() {
             ) : schedules.length === 0 ? (
               <p className="mt-4 rounded-2xl bg-slate-50 p-4 text-sm text-muted">Hiện chưa có lịch khởi hành mở trong 30 ngày tới.</p>
             ) : (
-              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Lịch khởi hành">
-                {schedules.map(({ schedule: s, remaining }) => {
-                  const past = isPast(s.date, s.startTime);
-                  const full = remaining < 1;
-                  const active = scheduleId === s.id;
-                  return (
-                    <button
-                      key={s.id}
-                      role="radio"
-                      aria-checked={active}
-                      disabled={past || full || unavailable}
-                      onClick={() => setScheduleId(s.id)}
-                      className={cn(
-                        'rounded-2xl border p-3 text-left text-sm transition',
-                        past || full ? 'cursor-not-allowed border-transparent bg-slate-100 text-slate-400' : active ? 'border-ocean bg-ocean text-white shadow-lift' : 'border-line bg-white hover:border-ocean',
-                      )}
-                    >
-                      <span className="block font-semibold">{weekdayShort(s.date)} {formatDate(s.date)}</span>
-                      <span className="block text-xs opacity-80">{s.startTime} · HDV {s.guideName}</span>
-                      <span className={cn('mt-1 block text-xs font-semibold', active ? 'text-white' : past || full ? '' : remaining <= 3 ? 'text-amber-600' : 'text-emerald-600')}>
-                        {past ? 'Đã qua giờ' : full ? 'Hết chỗ' : `Còn ${remaining} chỗ`}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <TourScheduleOptions className="mt-4" schedules={schedules} value={scheduleId} onChange={setScheduleId} isPast={isPast} disabled={unavailable} />
             )}
           </section>
 

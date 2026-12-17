@@ -3,23 +3,20 @@ import { Link, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ArrowLeft, CalendarClock, CreditCard, MessageSquareWarning, Printer, Star, XCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Field, Input, NativeSelect, Textarea } from '@/components/ui/form';
+import { Field, Input, Textarea } from '@/components/ui/form';
 import { Card, EmptyState, Skeleton, Badge } from '@/components/ui/primitives';
 import { Modal } from '@/components/ui/dialog';
 import { BookingReceipt } from '@/components/booking/BookingReceipt';
+import { PayBookingDialog } from '@/components/booking/PayBookingDialog';
 import { useActor, useAuthStore } from '@/stores/authStore';
-import { useLive, useSettings } from '@/hooks/useData';
+import { useLive } from '@/hooks/useData';
 import { db } from '@/database/db';
 import { cancelBooking, fileComplaint, previewCancellation, requestChange, submitReview } from '@/services/bookingWorkflow';
-import { processPayment } from '@/services/bookingService';
 import { usePageTitle } from '@/app/SeoManager';
 import { PAYMENT_METHOD_LABEL, BOOKING_STATUS_LABEL } from '@/constants/labels';
 import { addDays, diffDays, formatDate, formatDateTime, todayISO } from '@/utils/date';
 import { cn, formatVND } from '@/utils/format';
-import type { PaymentMethod } from '@/types/models';
-import type { PaymentScenario } from '@/types/cart';
 import type { RefundQuote } from '@/services/pricing';
-import { DemoPaymentNotice, SCENARIOS } from '@/features/booking/CheckoutPage';
 
 type Dialog = null | 'cancel' | 'change' | 'review' | 'complaint' | 'pay';
 
@@ -29,7 +26,6 @@ export default function AccountBookingDetailPage() {
   const { id = '' } = useParams();
   const user = useAuthStore((s) => s.user);
   const actor = useActor();
-  const settings = useSettings();
   const data = useLive(async () => {
     const b = await db.bookings.get(id);
     if (!b) return { b: null };
@@ -54,8 +50,6 @@ export default function AccountBookingDetailPage() {
   const [rating, setRating] = useState(5);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [method, setMethod] = useState<PaymentMethod>('vietqr');
-  const [scenario, setScenario] = useState<PaymentScenario>('success');
 
   if (!data) return <div className="container-x pt-28"><Skeleton className="h-96" /></div>;
   const { b } = data;
@@ -101,8 +95,6 @@ export default function AccountBookingDetailPage() {
     setNewTime(b.time ?? '');
     setDialog('change');
   };
-
-  const enabledMethods = (Object.keys(PAYMENT_METHOD_LABEL) as PaymentMethod[]).filter((m) => m !== 'pay_at_property' && settings.paymentMethods[m]);
 
   return (
     <div className="container-x max-w-5xl pt-28 pb-20">
@@ -341,57 +333,7 @@ export default function AccountBookingDetailPage() {
       </Modal>
 
       {/* Thanh toán lại */}
-      <Modal
-        open={dialog === 'pay'}
-        onOpenChange={(o) => !o && setDialog(null)}
-        title={`Thanh toán ${formatVND(due)}`}
-        footer={
-          <Button
-            loading={busy}
-            onClick={async () => {
-              setBusy(true);
-              try {
-                const [o] = await processPayment([b.id], method, scenario, actor);
-                if (o?.status === 'success') toast.success(o.message);
-                else toast.warning(o?.message ?? 'Đã xử lý');
-                setDialog(null);
-              } catch (e) {
-                toast.error(errMsg(e));
-              } finally {
-                setBusy(false);
-              }
-            }}
-          >
-            Thanh toán (mô phỏng)
-          </Button>
-        }
-      >
-        <DemoPaymentNotice />
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <Field label="Phương thức">
-            {(fid) => (
-              <NativeSelect id={fid} value={method} onChange={(e) => setMethod(e.target.value as PaymentMethod)}>
-                {enabledMethods.map((m) => (
-                  <option key={m} value={m}>
-                    {PAYMENT_METHOD_LABEL[m]}
-                  </option>
-                ))}
-              </NativeSelect>
-            )}
-          </Field>
-          <Field label="Kịch bản mô phỏng">
-            {(fid) => (
-              <NativeSelect id={fid} value={scenario} onChange={(e) => setScenario(e.target.value as PaymentScenario)}>
-                {SCENARIOS.map((s) => (
-                  <option key={s.value} value={s.value}>
-                    {s.label}
-                  </option>
-                ))}
-              </NativeSelect>
-            )}
-          </Field>
-        </div>
-      </Modal>
+      <PayBookingDialog booking={b} actor={actor} open={dialog === 'pay'} onOpenChange={(o) => !o && setDialog(null)} />
     </div>
   );
 }

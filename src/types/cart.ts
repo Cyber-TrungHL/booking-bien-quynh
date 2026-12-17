@@ -44,6 +44,12 @@ export interface CartQuote {
   serviceSlug: string;
   title: string;
   subtitle: string;
+  /** Ngày sử dụng thật: nhận phòng / ngày đặt bàn / ngày khởi hành tour */
+  startDate: ISODate;
+  /** Ngày trả phòng (lưu trú) hoặc bằng startDate */
+  endDate: ISODate;
+  /** Giờ đặt bàn hoặc giờ khởi hành tour; null với lưu trú */
+  time: string | null;
   /** Giá trước giảm giá (dùng tính voucher) */
   baseAmount: number;
   breakdown: PriceBreakdown;

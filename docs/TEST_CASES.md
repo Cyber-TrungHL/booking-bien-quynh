@@ -1,4 +1,4 @@
-# Kịch bản kiểm thử (34)
+# Kịch bản kiểm thử (44)
 
 Các file kiểm thử:
 - `src/services/pricing.test.ts`: unit test, Vitest.
@@ -11,7 +11,9 @@ Cột trạng thái:
 - **Tự động**: có test trong repository.
 - **Thủ công**: chưa có test tự động, cần kiểm tra bằng tay.
 
-Đã chạy ngày 14/12/2026: **13/13 E2E đạt** (Chromium desktop + Pixel 7), **30/30 Vitest đạt**.
+Đã chạy ngày 17/12/2026: **21/21 E2E đạt** (Chromium desktop + Pixel 7), **53/53 Vitest đạt**.
+
+> Trên Windows, chạy `npm test` từ đường dẫn có ký tự ổ đĩa viết hoa (`D:\...`). Nếu terminal mở thư mục dạng `d:\...`, Vitest có thể nạp module hai lần và báo `Cannot read properties of undefined (reading 'config')` dù mã không lỗi.
 
 | # | Kịch bản | Loại | File / test | Trạng thái |
 | --- | --- | --- | --- | --- |
@@ -33,7 +35,7 @@ Cột trạng thái:
 | 16 | Đặt thành công, giảm tồn, chống bấm trùng, trả lại tồn khi huỷ | Integration | booking.integration › đặt thành công… | Tự động |
 | 17 | Hết phòng thì từ chối đặt | Integration | booking.integration › phòng hết chỗ bị từ chối | Tự động |
 | 18 | Thanh toán thành công / thất bại / hết hạn | Integration | booking.integration › thanh toán… | Tự động |
-| 19 | Thanh toán một phần (30%) và đang chờ | – | – | Thủ công |
+| 19 | Thanh toán một phần (30%) và đang chờ | Integration + E2E | bookingFlow.regression › Kết quả đơn…; booking-flow.spec | Tự động |
 | 20 | Đối tác xác nhận → check-in (chặn khi chưa tới ngày) → check-out | Integration | booking.integration › đối tác xác nhận… | Tự động |
 | 21 | Khách đánh giá sau khi hoàn thành; chặn đánh giá lần 2 | Integration | (cùng test #20) | Tự động |
 | 22 | Hoa hồng phát sinh và tạo kỳ đối soát | Integration | (cùng test #20) | Tự động |
@@ -49,6 +51,16 @@ Cột trạng thái:
 | 32 | Đối tác và admin vào được dashboard | E2E | roles.spec › đối tác…, quản trị viên… | Tự động – đạt |
 | 33 | Các trang công khai và 404 hiển thị không lỗi | E2E | public.spec › trang chủ…, tìm kiếm…, các trang công khai…, 404… | Tự động – đạt |
 | 34 | Responsive mobile: không tràn ngang, danh sách hiển thị | E2E | responsive.spec (project `mobile`, Pixel 7) | Tự động – đạt |
+| 35 | Hai lượt cùng loại phòng không trùng đêm được đặt chung; trùng đêm bị chặn và không để lại dữ liệu | Integration | bookingFlow.regression › Tổng sức chứa… | Tự động |
+| 36 | Giỏ nhiều mục cùng lịch tour vượt chỗ: thất bại toàn bộ; vừa khít thì đặt được | Integration | bookingFlow.regression › …lịch khởi hành tour… | Tự động |
+| 37 | Giỏ nhiều mục cùng nhà hàng–ngày–khung giờ vượt chỗ bị chặn; khác khung giờ không cộng | Integration | bookingFlow.regression › …nhà hàng… | Tự động |
+| 38 | Thất bại vì sức chứa không chiếm idempotency key; thử lại tạo đúng 1 lần | Integration | bookingFlow.regression › thất bại vì sức chứa… | Tự động |
+| 39 | Sửa mục trong giỏ: vượt sức chứa bị từ chối kèm lý do; báo giá tour có ngày giờ thật | Integration + E2E | bookingFlow.regression › Chỉnh sửa mục trong giỏ; booking-flow.spec › giỏ hàng… | Tự động – đạt |
+| 40 | Kết quả đơn đọc lại từ DB: đủ / cọc / chờ / thất bại / hết hạn / tại cơ sở; đã thanh toán ≠ đối tác xác nhận | Integration + Component | bookingFlow.regression › Kết quả đơn…; BookingSuccessPage.test | Tự động |
+| 41 | Tra cứu đơn vãng lai bằng mã + email/SĐT; không gắn vào tài khoản trùng email | Integration + Component | bookingFlow.regression › Tra cứu đơn…; BookingSuccessPage.test | Tự động |
+| 42 | Khách vãng lai đặt cọc: tải lại, mở tab mới vẫn đúng; trình duyệt khác phải xác minh; tra cứu mở lại được | E2E | booking-flow.spec › khách vãng lai đặt cọc… | Tự động – đạt |
+| 43 | Đang chờ / thất bại giữ đúng sau khi tải lại, thanh toán lại được | E2E | booking-flow.spec › kết quả "Đang chờ xử lý"/"Thất bại"… | Tự động – đạt |
+| 44 | Liên hệ báo đúng là chỉ lưu trên trình duyệt; lối vào Tra cứu đơn ở footer; mobile không tràn ngang | E2E | booking-flow.spec, responsive.spec | Tự động – đạt |
 
 ## Kiểm tra thủ công nên làm thêm
 

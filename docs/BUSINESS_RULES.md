@@ -29,10 +29,16 @@ tổng        = base − giảm giá + phí DV + thuế
 | Loại | Quy tắc |
 | --- | --- |
 | Lưu trú | Phải có ngày; nhận phòng không ở quá khứ; trả phòng sau ngày nhận; tối đa 30 đêm; ≥ 1 phòng; ≥ 1 người lớn; không vượt `maxAdults`/`maxChildren` × số phòng; cơ sở và loại phòng đang hoạt động và đã duyệt; đủ phòng trống **mọi đêm** |
-| Nhà hàng | Đang hoạt động và đã duyệt; ngày không ở quá khứ; khung giờ nằm trong giờ mở cửa; 1–30 khách; tổng khách trong khung giờ không vượt sức chứa (tổng số ghế các bàn); món đặt trước không hết hàng |
-| Tour | Đang hoạt động và đã duyệt; lịch khởi hành `open`, chưa qua; ≥ 1 người lớn; không vượt số chỗ còn lại |
+| Nhà hàng | Đang hoạt động và đã duyệt; ngày không ở quá khứ; khung giờ nằm trong giờ mở cửa và chưa qua (nếu là hôm nay); 1–30 khách; tổng khách trong khung giờ không vượt sức chứa (tổng số ghế các bàn); món đặt trước không hết hàng |
+| Tour | Đang hoạt động và đã duyệt; lịch khởi hành `open`, chưa qua (kể cả giờ khởi hành hôm nay); ≥ 1 người lớn; không vượt `maxGuests` mỗi lượt; không vượt số chỗ còn lại |
 
-Trong giỏ có nhiều mục cùng loại phòng: tổng số phòng yêu cầu phải ≤ số phòng trống.
+### Tổng nhu cầu của cả giỏ (`cartCapacityIssues`)
+Ngoài kiểm tra từng mục, nhu cầu của mọi mục trong cùng một lần đặt được cộng theo đúng đơn vị tồn:
+- **Lưu trú**: theo loại phòng và **từng đêm**. Hai lượt ở cùng loại phòng không trùng đêm (vd. 24–26 và 26–28) không cộng vào nhau.
+- **Tour**: theo lịch khởi hành (người lớn + trẻ em).
+- **Nhà hàng**: theo nhà hàng + ngày + khung giờ.
+
+Giỏ hàng và checkout báo lỗi ngay trên mục liên quan; `createBookings` kiểm tra lại trong transaction.
 
 ## 3. Tồn phòng / chỗ
 
@@ -43,11 +49,13 @@ Trong giỏ có nhiều mục cùng loại phòng: tổng số phòng yêu cầu
 
 ## 4. Tạo đơn (`createBookings`)
 
-- Có **idempotency key**: nếu key đã tồn tại thì trả về đơn cũ (`duplicated: true`) thay vì tạo đơn mới. Cơ chế này chống bấm thanh toán nhiều lần.
-- Toàn bộ chạy trong một transaction: kiểm tra lại mọi mục, tính giá, áp voucher, tạo `bookings`, `bookingItems`, `bookingHistory`, tăng lượt dùng voucher, gửi thông báo cho đối tác.
+- Có **idempotency key**: nếu key đã tồn tại thì trả về đơn cũ (`duplicated: true`) thay vì tạo đơn mới. Cơ chế này chống bấm thanh toán nhiều lần. Lần đặt thất bại không chiếm key, nên khách sửa giỏ rồi thử lại vẫn tạo được đúng một lần.
+- Toàn bộ chạy trong một transaction: kiểm tra lại mọi mục **và tổng nhu cầu của cả giỏ**, tính giá, áp voucher, tạo `bookings`, `bookingItems`, `bookingHistory`, tăng lượt dùng voucher, gửi thông báo cho đối tác. Nếu một mục vượt sức chứa, cả lần đặt thất bại: không có đơn, dòng giữ chỗ, lịch sử, thông báo hay lượt voucher nào được ghi.
 - Mỗi dịch vụ trong giỏ thành một booking riêng, mã dạng `BQ-XXXXXX`. Các booking cùng lần đặt chung một `groupCode`.
 
 ## 5. Voucher (`evaluateCoupon`, `applyCouponToQuotes`)
+
+- Khi khách sửa dịch vụ hoặc thêm dịch vụ bổ sung sau khi đã áp mã, checkout tự đánh giá lại mã trên giá mới: cập nhật mức giảm, hoặc gỡ mã kèm lý do nếu không còn đủ điều kiện.
 
 - Điều kiện:
   - Đang bật.
@@ -88,6 +96,8 @@ Completed, Cancelled, Rejected, NoShow: trạng thái cuối
 | `pay_at_property` | Không thu, chỉ lưu phương thức |
 
 - Mọi giao dịch có `isSimulated: true` và mã tham chiếu `SIM-…`.
+- **Trang kết quả** (`/booking/success?group=…`) không dựa vào state điều hướng mà suy ra từ booking + bản ghi `payments` (`deriveBookingResult`): đã thanh toán đủ, đã cọc một phần, đang chờ, thất bại, hết hạn, thanh toán tại cơ sở, chưa thanh toán, hoàn tiền. Giao dịch gần nhất quyết định trạng thái khi đơn còn `Unpaid`.
+- "Đã thanh toán" và "đối tác đã xác nhận" hiển thị tách riêng cho từng đơn. Nút "Thanh toán lại / phần còn lại" chỉ hiện khi đơn `Pending`/`Confirmed`, còn nợ và không chọn trả tại cơ sở; "Đặt lại" chỉ hiện với đơn bị huỷ do hết hạn thanh toán.
 - Đối tác có thể **ghi nhận thanh toán** tại quầy (`recordPayment`), nhưng không được vượt số còn phải thu.
 
 ## 8. Huỷ và hoàn tiền
@@ -135,7 +145,15 @@ Completed, Cancelled, Rejected, NoShow: trạng thái cuối
 - Slug và mã voucher là duy nhất.
 - Admin không tự khoá hay tự đổi quyền của chính mình được.
 
-## 13. Phân quyền
+## 13. Đơn của khách vãng lai và tra cứu đơn
+
+- Đơn đặt khi chưa đăng nhập có `userId = null`. Đơn **không** tự gắn vào tài khoản nào, kể cả khi email trùng; chỉ đơn đặt lúc đã đăng nhập mới hiện trong "Đơn của tôi".
+- Trang kết quả chỉ hiện chi tiết khách khi: người xem là chủ đơn đã đăng nhập, hoặc trình duyệt này đã được ghi nhận quyền xem nhóm đơn (`bookingAccessStore`, LocalStorage `bq.bookingAccess`). Quyền được ghi khi khách vãng lai vừa đặt xong hoặc tra cứu thành công. Biết mã đơn hay có link thôi thì phải xác minh.
+- **Tra cứu đơn** (`/booking/lookup`, `lookupBookingGroup`): mã đơn `BQ-…` hoặc mã nhóm `GR-…` **kèm** email (không phân biệt hoa thường) hoặc số điện thoại (chuẩn hoá `+84` → `0`) đã dùng khi đặt. Sai thông tin và mã không tồn tại trả cùng một thông báo.
+- Dữ liệu nằm trong IndexedDB nên tra cứu chỉ tìm thấy đơn **trong trình duyệt hiện tại**; giao diện ghi rõ điều này.
+- Khách có thể "Ẩn đơn trên trình duyệt này" (xoá quyền xem); mở lại bằng tra cứu.
+
+## 14. Phân quyền
 
 | Vai trò | Quyền |
 | --- | --- |

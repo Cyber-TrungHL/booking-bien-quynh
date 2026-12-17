@@ -20,7 +20,7 @@ Nền tảng đặt dịch vụ du lịch biển Quỳnh (Bãi Ngang, Quỳnh L�
 - **Lập lịch trình** (`/trip-planner`):
   - Mẫu 1 ngày, 2N1Đ, 3N2Đ hoặc tự tạo.
   - Kéo thả hoạt động, ước tính chi phí, lưu lịch trình và in.
-- **Blog, FAQ, Liên hệ, trang 404.**
+- **Blog, FAQ, Liên hệ, trang 404.** Form liên hệ chỉ lưu vào thông báo quản trị trong trình duyệt hiện tại, chưa gửi tới email hay kênh có người nhận.
 - **Giỏ hàng và đặt dịch vụ qua 9 bước**:
   1. Dịch vụ
   2. Dịch vụ bổ sung
@@ -31,6 +31,8 @@ Nền tảng đặt dịch vụ du lịch biển Quỳnh (Bãi Ngang, Quỳnh L�
   7. Thanh toán
   8. Xử lý
   9. Xác nhận
+- **Tra cứu đơn** (`/booking/lookup`): khách đặt không đăng nhập mở lại đơn bằng mã đơn + email hoặc số điện thoại, trên chính trình duyệt đã đặt (dữ liệu lưu cục bộ). Lối vào ở trang xác nhận, footer (Hỗ trợ), menu mobile và trang Liên hệ.
+- **Giỏ hàng**: sửa từng dịch vụ (ngày, phòng, khách; ngày/giờ/số khách nhà hàng; lịch khởi hành và số vé tour), có kiểm tra lại chỗ trống và tính lại giá, voucher.
 - **Tài khoản khách**:
   - Hồ sơ, đổi mật khẩu, thông báo, yêu thích, đơn của tôi.
   - Thao tác trên đơn: huỷ (xem trước số tiền hoàn), đổi lịch, đánh giá, khiếu nại, thanh toán lại, in phiếu.
@@ -123,7 +125,7 @@ Voucher để thử:
 | --- | --- |
 | Thành công | Đơn chuyển sang `Paid`, chờ đối tác xác nhận |
 | Thanh toán một phần | Thu 30%, đơn chuyển sang `PartiallyPaid` |
-| Đang chờ | Ghi giao dịch `pending`; đơn vẫn chưa thanh toán và có thể thanh toán lại |
+| Đang chờ | Ghi giao dịch `pending`; đơn vẫn chưa thanh toán và có thể thanh toán lại (ngay trên trang kết quả) |
 | Thất bại | Ghi giao dịch `failed`; đơn vẫn chưa thanh toán và có thể thanh toán lại |
 | Hết hạn | Đơn tự huỷ và trả lại chỗ trống |
 | Thanh toán tại cơ sở | Bỏ qua bước thanh toán |

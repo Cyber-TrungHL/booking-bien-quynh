@@ -6,6 +6,7 @@ import { Gallery } from '@/components/media/Gallery';
 import { SceneImage } from '@/components/media/SceneImage';
 import { FavoriteButton, RatingStars } from '@/components/booking/ServiceCards';
 import { ReviewsList } from '@/components/booking/ReviewsList';
+import { RestaurantSlotOptions } from '@/components/booking/BookingPickers';
 import { Button } from '@/components/ui/button';
 import { Badge, Card, DemoBadge, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { Stepper, Textarea } from '@/components/ui/form';
@@ -16,17 +17,12 @@ import { restaurantCapacity, restaurantSlotLoad, slotsFor } from '@/services/inv
 import { validateCartItem } from '@/services/bookingService';
 import { flyToCart } from '@/components/animations/celebrate';
 import { usePageTitle } from '@/app/SeoManager';
-import { addDays, formatDate, todayISO } from '@/utils/date';
+import { addDays, formatDate, nowHHmm, todayISO } from '@/utils/date';
 import { cn, formatVND } from '@/utils/format';
 import type { RestaurantCartItem } from '@/types/cart';
 import type { MapPoint } from '@/components/maps/MapView';
 
 const MapView = lazy(() => import('@/components/maps/MapView'));
-
-/** Giờ hiện tại theo múi giờ Việt Nam, dạng HH:mm – để ẩn khung giờ đã qua trong ngày hôm nay. */
-function nowHHmm(): string {
-  return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-}
 
 export default function RestaurantDetailPage() {
   const { slug } = useParams();
@@ -231,27 +227,7 @@ export default function RestaurantDetailPage() {
               ) : slots.length === 0 ? (
                 <p className="text-sm text-muted">Không có khung giờ phù hợp.</p>
               ) : (
-                <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Khung giờ">
-                  {slots.map((s) => {
-                    const disabled = s.past || s.remaining < 1;
-                    return (
-                      <button
-                        key={s.time}
-                        role="radio"
-                        aria-checked={time === s.time}
-                        disabled={disabled || unavailable}
-                        onClick={() => setTime(s.time)}
-                        className={cn(
-                          'rounded-xl border px-2 py-2 text-sm transition',
-                          disabled ? 'cursor-not-allowed border-transparent bg-slate-100 text-slate-400 line-through' : time === s.time ? 'border-ocean bg-ocean text-white' : 'border-line hover:border-ocean',
-                        )}
-                      >
-                        <span className="block font-semibold">{s.time}</span>
-                        <span className="block text-[10px] opacity-80">{s.past ? 'Đã qua' : s.remaining < 1 ? 'Kín chỗ' : `${s.remaining} chỗ`}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <RestaurantSlotOptions slots={slots} value={time} onChange={setTime} disabled={unavailable} />
               )}
             </div>
             <Stepper label="Số khách" value={guests} min={1} max={30} onChange={setGuests} />

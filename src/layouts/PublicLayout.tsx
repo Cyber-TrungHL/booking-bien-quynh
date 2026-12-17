@@ -261,7 +261,7 @@ function Navbar() {
       <Drawer open={open} onOpenChange={setOpen} title="Menu" side="right">
         <nav aria-label="Menu di động">
           <ul className="space-y-1">
-            {[...NAV_LINKS, { to: '/map', label: 'Bản đồ khám phá' }, { to: '/trip-planner', label: 'Lập lịch trình' }, { to: '/about', label: 'Giới thiệu biển Quỳnh' }, { to: '/faq', label: 'FAQ' }].map((l) => (
+            {[...NAV_LINKS, { to: '/map', label: 'Bản đồ khám phá' }, { to: '/trip-planner', label: 'Lập lịch trình' }, { to: '/about', label: 'Giới thiệu biển Quỳnh' }, { to: '/booking/lookup', label: 'Tra cứu đơn' }, { to: '/faq', label: 'FAQ' }].map((l) => (
               <li key={l.to}>
                 <NavLink
                   to={l.to}

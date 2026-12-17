@@ -13,6 +13,7 @@ import {
   CreditCard,
   Landmark,
   Lock,
+  Pencil,
   QrCode,
   ShieldAlert,
   ShoppingBag,
@@ -24,6 +25,8 @@ import { Button } from '@/components/ui/button';
 import { Field, Input, Stepper, Textarea } from '@/components/ui/form';
 import { Badge, Card, Checkbox, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { PriceSummary } from '@/components/booking/PriceSummary';
+import { CartItemEditor } from '@/components/booking/CartItemEditor';
+import { useBookingAccessStore } from '@/stores/bookingAccessStore';
 import { useCartStore } from '@/stores/cartStore';
 import { useActor, useAuthStore } from '@/stores/authStore';
 import { useLive, useSettings } from '@/hooks/useData';
@@ -169,7 +172,10 @@ export default function CheckoutPage() {
   const quotes = useCartQuotes(items);
   const [step, setStep] = useState(0);
   const [couponInput, setCouponInput] = useState('');
-  const [allocation, setAllocation] = useState<CouponAllocation | null>(null);
+  /** Voucher đã áp + khoá giá tại thời điểm áp (để biết khi nào cần đánh giá lại) */
+  const [allocation, setAllocation] = useState<(CouponAllocation & { key: string }) | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const grantAccess = useBookingAccessStore((s) => s.grant);
   const [couponError, setCouponError] = useState<string | null>(null);
   const [accepted, setAccepted] = useState(false);
   const [method, setMethod] = useState<PaymentMethod>('vietqr');
@@ -191,9 +197,29 @@ export default function CheckoutPage() {
   const stayIds = items.filter((i): i is StayCartItem => i.kind === 'stay').map((i) => i.propertyId);
   const addons = useLive(() => db.addons.filter((a) => a.active && (a.propertyId === null || stayIds.includes(a.propertyId))).toArray(), [stayIds.join(',')], []);
 
-  // Giỏ thay đổi sau khi áp voucher → voucher cần áp lại
-  const quoteKey = (quotes ?? []).map((q) => `${q.item.id}:${q.quote?.baseAmount}`).join('|');
-  useEffect(() => setAllocation(null), [quoteKey]);
+  // Giỏ thay đổi sau khi áp voucher (sửa dịch vụ, thêm dịch vụ bổ sung, giá cập nhật) → đánh giá lại voucher
+  const quoteKey = (quotes ?? []).map((q) => `${q.item.id}:${q.quote?.baseAmount}:${q.error ? 'x' : ''}`).join('|');
+  useEffect(() => {
+    if (!allocation || !quotes || allocation.key === quoteKey) return;
+    let cancelled = false;
+    const code = allocation.coupon.code;
+    const valid = quotes.flatMap((q) => (q.quote && !q.error ? [q.quote] : []));
+    applyCouponToQuotes(code, valid)
+      .then((res) => {
+        if (cancelled) return;
+        setAllocation({ ...res, key: quoteKey });
+        if (res.totalDiscount !== allocation.totalDiscount) toast.info(`Đã tính lại ưu đãi ${code}: giảm ${formatVND(res.totalDiscount)}`);
+      })
+      .catch((e) => {
+        if (cancelled) return;
+        setAllocation(null);
+        setCouponError(`Mã ${code} không còn áp dụng sau khi thay đổi: ${e instanceof Error ? e.message : 'không đủ điều kiện'}`);
+        toast.warning(`Mã ${code} đã được gỡ vì đơn không còn đủ điều kiện.`);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [quoteKey, allocation, quotes]);
 
   const priced = useMemo(() => {
     return (quotes ?? []).map((q) => {
@@ -252,13 +278,19 @@ export default function CheckoutPage() {
       }),
     );
 
+  const saveEdited = (next: CartItem) => {
+    setItems((prev) => prev.map((it) => (it.id === next.id ? next : it)));
+    if (isDirect) cart.replaceDirect(next);
+    else cart.update(next.id, next);
+  };
+
   const applyCoupon = async () => {
     setCouponError(null);
     if (!couponInput.trim()) return setCouponError('Vui lòng nhập mã.');
     try {
       const valid = (quotes ?? []).flatMap((q) => (q.quote ? [q.quote] : []));
       const res = await applyCouponToQuotes(couponInput, valid);
-      setAllocation(res);
+      setAllocation({ ...res, key: quoteKey });
       toast.success(`Đã áp dụng ${res.coupon.code}: giảm ${formatVND(res.totalDiscount)}`);
     } catch (e) {
       setAllocation(null);
@@ -289,9 +321,11 @@ export default function CheckoutPage() {
         scenario,
         actor,
       );
+      // Khách vãng lai: ghi nhận quyền xem lại đơn trên trình duyệt này (tải lại, mở tab mới)
+      if (!actor.id) grantAccess(result.groupCode);
       if (isDirect) cart.setDirect(null);
       else cart.clear();
-      navigate(`/booking/success?group=${encodeURIComponent(result.groupCode)}`, { replace: true, state: { outcomes, scenario, method } });
+      navigate(`/booking/success?group=${encodeURIComponent(result.groupCode)}`, { replace: true, state: { fromCheckout: true, outcomes, scenario, method } });
     } catch (e) {
       toast.error(e instanceof Error ? e.message : 'Không thể tạo đơn. Vui lòng thử lại.');
       setSubmitting(false);
@@ -330,10 +364,15 @@ export default function CheckoutPage() {
                             <p className="text-sm text-muted">
                               {SERVICE_KIND_LABEL[item.kind]} · {quote?.title} · {quote?.subtitle}
                             </p>
-                            <p className="text-sm text-muted">{itemDates(item)}</p>
+                            <p className="text-sm font-medium text-ink/80">{itemDates(item, quote)}</p>
                             {error && <p role="alert" className="mt-1 text-sm font-medium text-red-600">{error}</p>}
                           </div>
-                          <span className="font-bold text-ocean tabular-nums">{formatVND(price?.total ?? 0)}</span>
+                          <div className="flex flex-col items-end gap-1">
+                            <span className="font-bold text-ocean tabular-nums">{formatVND(price?.total ?? 0)}</span>
+                            <Button variant="ghost" size="sm" onClick={() => setEditingId(item.id)}>
+                              <Pencil /> Chỉnh sửa
+                            </Button>
+                          </div>
                         </li>
                       );
                     })}
@@ -341,7 +380,7 @@ export default function CheckoutPage() {
                   {!quotes && <Skeleton className="h-20" />}
                   {!isDirect && (
                     <Button variant="link" asChild className="mt-2 px-0">
-                      <Link to="/cart">Chỉnh sửa giỏ hàng</Link>
+                      <Link to="/cart">Quay lại giỏ hàng</Link>
                     </Button>
                   )}
                 </Card>
@@ -387,13 +426,18 @@ export default function CheckoutPage() {
                 <Card className="p-6">
                   <h2 className="text-lg font-bold text-ocean-deep">3. Thông tin người đặt</h2>
                   {!user && (
-                    <p className="mt-2 text-sm text-muted">
-                      Bạn đang đặt với tư cách khách.{' '}
-                      <Link to="/login?redirect=/checkout" className="font-semibold text-ocean underline">
-                        Đăng nhập
-                      </Link>{' '}
-                      để theo dõi đơn trong tài khoản.
-                    </p>
+                    <div className="mt-3 rounded-2xl bg-sky-50 p-4 text-sm text-ocean-deep">
+                      <p>
+                        Bạn đang đặt với tư cách khách vãng lai. Để đơn xuất hiện trong <strong>Đơn của tôi</strong>, hãy{' '}
+                        <Link to={`/login?redirect=${encodeURIComponent(isDirect ? '/checkout?direct=1' : '/checkout')}`} className="font-semibold text-ocean underline">
+                          đăng nhập trước khi đặt
+                        </Link>
+                        .
+                      </p>
+                      <p className="mt-1 text-muted">
+                        Đơn đặt không đăng nhập sẽ không tự chuyển vào tài khoản sau này, kể cả khi trùng email. Bạn mở lại đơn bằng <strong>mã đơn + email hoặc số điện thoại</strong> ở mục Tra cứu đơn, trên chính trình duyệt này.
+                      </p>
+                    </div>
                   )}
                   <form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()} noValidate>
                     <Field label="Họ và tên" required error={errors.fullName?.message} className="sm:col-span-2">
@@ -463,7 +507,7 @@ export default function CheckoutPage() {
                       <li key={item.id} className="rounded-2xl border border-line p-4">
                         <p className="font-bold">{quote?.serviceName}</p>
                         <p className="mb-3 text-sm text-muted">
-                          {quote?.title} · {itemDates(item)}
+                          {quote?.title} · {itemDates(item, quote)}
                         </p>
                         {price && <PriceSummary price={price} />}
                       </li>
@@ -587,6 +631,16 @@ export default function CheckoutPage() {
           </Card>
         </aside>
       </div>
+      {editingId && items.some((i) => i.id === editingId) && (
+        <CartItemEditor
+          key={editingId}
+          item={items.find((i) => i.id === editingId)!}
+          items={items}
+          currentTotal={priced.find((p) => p.item.id === editingId)?.quote?.breakdown.total}
+          onClose={() => setEditingId(null)}
+          onSave={saveEdited}
+        />
+      )}
     </div>
   );
 }

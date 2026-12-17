@@ -33,6 +33,7 @@ const FavoritesPage = L(() => import('@/features/customer/FavoritesPage'));
 const CartPage = L(() => import('@/features/booking/CartPage'));
 const CheckoutPage = L(() => import('@/features/booking/CheckoutPage'));
 const BookingSuccessPage = L(() => import('@/features/booking/BookingSuccessPage'));
+const BookingLookupPage = L(() => import('@/features/booking/BookingLookupPage'));
 const AccountPage = L(() => import('@/features/customer/AccountPage'));
 const AccountBookingsPage = L(() => import('@/features/customer/AccountBookingsPage'));
 const AccountBookingDetailPage = L(() => import('@/features/customer/AccountBookingDetailPage'));
@@ -104,6 +105,7 @@ export function AppRoutes() {
         <Route path="cart" element={<S C={CartPage} />} />
         <Route path="checkout" element={<S C={CheckoutPage} />} />
         <Route path="booking/success" element={<S C={BookingSuccessPage} />} />
+        <Route path="booking/lookup" element={<S C={BookingLookupPage} />} />
         <Route path="favorites" element={<RequireAuth><S C={FavoritesPage} /></RequireAuth>} />
         <Route path="account" element={<RequireAuth><S C={AccountPage} /></RequireAuth>} />
         <Route path="account/bookings" element={<RequireAuth><S C={AccountBookingsPage} /></RequireAuth>} />

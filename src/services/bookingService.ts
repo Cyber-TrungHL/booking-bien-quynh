@@ -9,9 +9,9 @@ import type {
 } from '@/types/models';
 import type { CartItem, CartQuote, CheckoutInput, PaymentScenario } from '@/types/cart';
 import { addonAmount, buildBreakdown, evaluateCoupon, quoteStay } from './pricing';
-import { minAvailable, restaurantCapacity, restaurantSlotLoad, scheduleLoad, slotsFor } from './inventoryService';
+import { cartCapacityIssues, minAvailable, restaurantCapacity, restaurantSlotLoad, scheduleLoad, slotsFor } from './inventoryService';
 import { audit, BusinessError, getSettings, notify, type Actor } from './core';
-import { diffDays, eachNight, nowISO, todayISO } from '@/utils/date';
+import { diffDays, eachNight, nowHHmm, nowISO, todayISO } from '@/utils/date';
 import { bookingCode, uid } from '@/utils/id';
 import { formatVND } from '@/utils/format';
 
@@ -19,7 +19,7 @@ import { formatVND } from '@/utils/format';
  * VALIDATION + QUOTE
  * ==================================================================== */
 
-export async function validateCartItem(item: CartItem, today = todayISO()): Promise<void> {
+export async function validateCartItem(item: CartItem, today = todayISO(), nowTime = nowHHmm()): Promise<void> {
   if (item.kind === 'stay') {
     if (!item.checkIn || !item.checkOut) throw new BusinessError('Vui lòng chọn ngày nhận và trả phòng.', 'DATE_REQUIRED');
     if (item.checkIn < today) throw new BusinessError('Không thể đặt ngày nhận phòng trong quá khứ.', 'PAST_DATE');
@@ -51,6 +51,7 @@ export async function validateCartItem(item: CartItem, today = todayISO()): Prom
     if (!r || r.status !== 'active' || r.moderation !== 'approved') throw new BusinessError('Nhà hàng hiện không nhận đặt bàn.', 'INACTIVE');
     if (!item.date || item.date < today) throw new BusinessError('Ngày đặt bàn không hợp lệ (không được ở quá khứ).', 'PAST_DATE');
     if (!slotsFor(r).includes(item.time)) throw new BusinessError('Khung giờ không nằm trong giờ mở cửa.', 'INVALID_TIME');
+    if (item.date === today && item.time <= nowTime) throw new BusinessError(`Khung giờ ${item.time} hôm nay đã qua.`, 'PAST_TIME');
     if (item.guests < 1 || item.guests > 30) throw new BusinessError('Số khách từ 1 đến 30.', 'INVALID_GUESTS');
     const cap = await restaurantCapacity(r.id);
     const load = await restaurantSlotLoad(r.id, item.date, item.time);
@@ -66,8 +67,9 @@ export async function validateCartItem(item: CartItem, today = todayISO()): Prom
   const schedule = await db.tourSchedules.get(item.scheduleId);
   if (!tour || tour.status !== 'active' || tour.moderation !== 'approved') throw new BusinessError('Tour hiện không nhận đặt.', 'INACTIVE');
   if (!schedule || schedule.tourId !== tour.id || schedule.status !== 'open') throw new BusinessError('Lịch khởi hành không còn mở.', 'SCHEDULE_CLOSED');
-  if (schedule.date < today) throw new BusinessError('Lịch khởi hành đã qua.', 'PAST_DATE');
+  if (schedule.date < today || (schedule.date === today && schedule.startTime <= nowTime)) throw new BusinessError('Lịch khởi hành đã qua.', 'PAST_DATE');
   if (item.adults < 1) throw new BusinessError('Cần ít nhất 1 người lớn.', 'INVALID_GUESTS');
+  if (item.adults + item.children > tour.maxGuests) throw new BusinessError(`Tối đa ${tour.maxGuests} khách mỗi lượt đặt.`, 'OVER_CAPACITY');
   const load = await scheduleLoad(schedule);
   if (load + item.adults + item.children > schedule.capacity)
     throw new BusinessError(`Lịch khởi hành chỉ còn ${Math.max(0, schedule.capacity - load)} chỗ.`, 'SOLD_OUT');
@@ -108,6 +110,9 @@ export async function quoteCartItem(item: CartItem, settings?: SystemSetting): P
       serviceSlug: prop.slug,
       title: `${rt.name} × ${item.rooms}`,
       subtitle: `${nights} đêm · ${item.adults} người lớn${item.children ? `, ${item.children} trẻ em` : ''}`,
+      startDate: item.checkIn,
+      endDate: item.checkOut,
+      time: null,
       baseAmount: breakdown.roomSubtotal + breakdown.addonSubtotal + breakdown.surcharge,
       breakdown,
       deposit: 0,
@@ -129,6 +134,9 @@ export async function quoteCartItem(item: CartItem, settings?: SystemSetting): P
       serviceSlug: r.slug,
       title: `Đặt bàn ${item.guests} khách`,
       subtitle: `${item.time} · ${item.menu.length ? `${item.menu.length} món đặt trước` : 'Chưa đặt món trước'}`,
+      startDate: item.date,
+      endDate: item.date,
+      time: item.time,
       baseAmount: breakdown.serviceSubtotal,
       breakdown,
       deposit,
@@ -147,11 +155,31 @@ export async function quoteCartItem(item: CartItem, settings?: SystemSetting): P
     serviceName: tour.name,
     serviceSlug: tour.slug,
     title: `${item.adults} người lớn${item.children ? ` · ${item.children} trẻ em` : ''}`,
-    subtitle: `Khởi hành ${schedule.startTime}`,
+    subtitle: `Điểm hẹn: ${tour.meetingPoint}`,
+    startDate: schedule.date,
+    endDate: schedule.date,
+    time: schedule.startTime,
     baseAmount: sub,
     breakdown,
     deposit: 0,
   };
+}
+
+/** Ném lỗi nếu tổng nhu cầu của cả giỏ vượt sức chứa ở bất kỳ nguồn chỗ nào. */
+export async function assertCartCapacity(items: CartItem[]): Promise<void> {
+  const [first] = await cartCapacityIssues(items);
+  if (first) throw new BusinessError(first.message, 'SOLD_OUT');
+}
+
+/**
+ * Kiểm tra một mục giỏ hàng sau khi khách chỉnh sửa: hợp lệ riêng lẻ và không làm cả giỏ vượt sức chứa.
+ * Chỉ báo vi phạm liên quan tới mục đang sửa, để lỗi ở mục khác không chặn việc lưu.
+ */
+export async function validateCartChange(items: CartItem[], next: CartItem, today = todayISO()): Promise<void> {
+  await validateCartItem(next, today);
+  const merged = items.some((i) => i.id === next.id) ? items.map((i) => (i.id === next.id ? next : i)) : [...items, next];
+  const issue = (await cartCapacityIssues(merged)).find((x) => x.itemIds.includes(next.id));
+  if (issue) throw new BusinessError(issue.message, 'SOLD_OUT');
 }
 
 export interface CouponAllocation {
@@ -210,14 +238,9 @@ export async function createBookings(input: CheckoutInput, actor: Actor): Promis
     if (again.length) return { bookings: again, groupCode: again[0].groupCode, duplicated: true };
 
     for (const item of input.items) await validateCartItem(item, today);
-    // Kiểm tra tổng nhu cầu trên cùng loại phòng trong giỏ
-    const demand = new Map<string, number>();
-    for (const item of input.items) if (item.kind === 'stay') demand.set(item.roomTypeId, (demand.get(item.roomTypeId) ?? 0) + item.rooms);
-    for (const item of input.items) {
-      if (item.kind !== 'stay') continue;
-      const avail = await minAvailable(item.roomTypeId, item.checkIn, item.checkOut);
-      if ((demand.get(item.roomTypeId) ?? 0) > avail) throw new BusinessError('Giỏ hàng có nhiều mục cùng loại phòng vượt quá số phòng trống.', 'SOLD_OUT');
-    }
+    // Tổng nhu cầu của cả lần đặt (loại phòng–đêm, lịch khởi hành, khung giờ nhà hàng).
+    // Ném lỗi ở đây => transaction huỷ toàn bộ, không để lại đơn hay phần giữ chỗ dở dang.
+    await assertCartCapacity(input.items);
 
     const quotes: CartQuote[] = [];
     for (const item of input.items) quotes.push(await quoteCartItem(item, settings));

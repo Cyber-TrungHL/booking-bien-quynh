@@ -31,6 +31,13 @@ export default function AccountBookingsPage() {
   return (
     <div className="container-x pt-28 pb-20">
       <h1 className="font-serif text-4xl font-semibold text-ocean-deep">Đơn của tôi</h1>
+      <p className="mt-2 text-sm text-muted">
+        Danh sách gồm các đơn bạn đặt khi đã đăng nhập tài khoản này. Đơn đặt khi chưa đăng nhập không tự chuyển vào đây (kể cả khi trùng email) – mở lại bằng{' '}
+        <Link to="/booking/lookup" className="font-semibold text-ocean underline">
+          Tra cứu đơn
+        </Link>
+        .
+      </p>
       <Tabs value={tab} onValueChange={setTab} className="mt-6">
         <TabsList>
           {GROUPS.map((g) => (

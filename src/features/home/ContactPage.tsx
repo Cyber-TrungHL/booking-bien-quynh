@@ -1,8 +1,10 @@
-﻿import { useForm } from 'react-hook-form';
+﻿import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { Clock, Info, Mail, MapPin, MessageCircle, Phone, Search, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Field, Input, NativeSelect, Textarea } from '@/components/ui/form';
 import { Card } from '@/components/ui/primitives';
@@ -35,11 +37,15 @@ export default function ContactPage() {
   const actor = useActor();
   const form = useForm<ContactForm>({ resolver: zodResolver(schema), defaultValues: { name: user?.fullName ?? '', email: user?.email ?? '', topic: 'booking', message: '' } });
   const errors = form.formState.errors;
+  const [saved, setSaved] = useState(false);
 
   const onSubmit = form.handleSubmit(async (v) => {
     await notify({ userId: null, audience: 'admin', title: `Liên hệ: ${TOPIC_LABEL[v.topic]}`, message: `${v.name} (${v.email}): ${v.message.slice(0, 160)}`, type: 'system' });
     await audit(actor, 'contact.submit', 'Contact', v.email, undefined, { topic: v.topic });
-    toast.success('Đã gửi tin nhắn. Chúng tôi sẽ phản hồi sớm!');
+    // Bản hiện tại không có máy chủ: tin nhắn chỉ được lưu vào thông báo quản trị trong trình duyệt này,
+    // chưa được chuyển tới email hay kênh hỗ trợ có người nhận nên không hứa phản hồi.
+    toast.success('Đã lưu tin nhắn trên trình duyệt này.', { description: 'Tin nhắn chưa được gửi tới email hay bộ phận hỗ trợ nào.' });
+    setSaved(true);
     form.reset({ ...form.getValues(), message: '' });
   });
 
@@ -70,10 +76,26 @@ export default function ContactPage() {
             ))}
           </ul>
           <p className="mt-4 text-xs text-muted">Thông tin liên hệ là dữ liệu mẫu, quản trị viên có thể chỉnh sửa trong CMS.</p>
+          <Link to="/booking/lookup" className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-white p-5 transition hover:border-ocean">
+            <span className="grid size-11 place-items-center rounded-xl bg-aqua/30 text-ocean">
+              <Search className="size-5" />
+            </span>
+            <span>
+              <span className="block font-semibold text-ocean-deep">Tra cứu đơn đã đặt</span>
+              <span className="block text-sm text-muted">Mở lại đơn bằng mã đơn và email hoặc số điện thoại đã dùng khi đặt.</span>
+            </span>
+          </Link>
         </Reveal>
         <Reveal delay={0.1}>
           <Card className="p-6 md:p-8">
             <h2 className="text-xl font-bold text-ocean-deep">Gửi tin nhắn</h2>
+            <p role="note" className="mt-3 flex gap-2 rounded-2xl bg-amber-50 p-3 text-sm text-amber-900">
+              <Info className="mt-0.5 size-4 shrink-0" />
+              <span>
+                Website đang chạy thử nghiệm, chưa kết nối máy chủ. Tin nhắn chỉ được lưu trong trình duyệt này (hiển thị ở mục thông báo của trang quản trị trên cùng trình duyệt) và{' '}
+                <strong>chưa được chuyển tới email hay người phụ trách nào</strong>. Nếu cần hỗ trợ, vui lòng liên hệ trực tiếp qua thông tin bên cạnh.
+              </span>
+            </p>
             <form onSubmit={onSubmit} noValidate className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Họ tên" required error={errors.name?.message}>
                 {(id) => <Input id={id} autoComplete="name" {...form.register('name')} />}
@@ -96,8 +118,13 @@ export default function ContactPage() {
                 {(id) => <Textarea id={id} rows={5} {...form.register('message')} />}
               </Field>
               <Button type="submit" size="lg" loading={form.formState.isSubmitting} className="sm:col-span-2">
-                <Send /> Gửi tin nhắn
+                <Send /> Lưu tin nhắn
               </Button>
+              {saved && (
+                <p role="status" className="rounded-2xl bg-emerald-50 p-3 text-sm text-emerald-800 sm:col-span-2">
+                  Đã lưu tin nhắn trên trình duyệt này. Tin nhắn chưa được gửi đi nên sẽ không có phản hồi qua email.
+                </p>
+              )}
             </form>
           </Card>
         </Reveal>

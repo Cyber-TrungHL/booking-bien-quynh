@@ -115,3 +115,8 @@ export function inMonthDayRange(d: ISODate, start: string, end: string): boolean
 export function nowISO(): string {
   return new Date().toISOString();
 }
+
+/** Giờ hiện tại HH:mm theo giờ Việt Nam. */
+export function nowHHmm(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+}
