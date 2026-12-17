@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { CalendarX2, Check, ChevronLeft, Clock, Flag, MapPin, ShieldCheck, ShoppingBag, UserRound, Users, X } from 'lucide-react';
 import { Gallery } from '@/components/media/Gallery';
@@ -37,9 +37,12 @@ export default function TourDetailPage() {
   const addBtn = useRef<HTMLButtonElement>(null);
   const isExpRoute = pathname.startsWith('/experiences');
 
+  // Ngày & số khách mang sang từ thanh tìm kiếm / danh sách tour
+  const [params] = useSearchParams();
+  const wantedDate = params.get('date') ?? '';
   const [scheduleId, setScheduleId] = useState<string | null>(null);
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
+  const [adults, setAdults] = useState(() => Math.max(1, Number(params.get('adults')) || 2));
+  const [children, setChildren] = useState(() => Math.max(0, Number(params.get('children')) || 0));
   const [busy, setBusy] = useState(false);
 
   const data = useLive(async () => {
@@ -54,7 +57,14 @@ export default function TourDetailPage() {
 
   usePageTitle(data?.t.name);
 
-  const selected = schedules?.find((s) => s.schedule.id === scheduleId);
+  // Chưa chọn lịch: tự chọn lịch đầu tiên của ngày mong muốn còn đủ chỗ (khách vẫn đổi được)
+  const nowTime = nowHHmm();
+  const preselectedId =
+    scheduleId === null && wantedDate
+      ? (schedules?.find((s) => s.schedule.date === wantedDate && s.remaining >= adults + children && !(s.schedule.date === today && s.schedule.startTime <= nowTime))?.schedule.id ?? null)
+      : null;
+  const activeScheduleId = scheduleId ?? preselectedId;
+  const selected = schedules?.find((s) => s.schedule.id === activeScheduleId);
   const quote = useLive(async () => {
     if (!data || !selected) return null;
     try {
@@ -216,7 +226,7 @@ export default function TourDetailPage() {
             ) : schedules.length === 0 ? (
               <p className="mt-4 rounded-2xl bg-slate-50 p-4 text-sm text-muted">Hiện chưa có lịch khởi hành mở trong 30 ngày tới.</p>
             ) : (
-              <TourScheduleOptions className="mt-4" schedules={schedules} value={scheduleId} onChange={setScheduleId} isPast={isPast} disabled={unavailable} />
+              <TourScheduleOptions className="mt-4" schedules={schedules} value={activeScheduleId} onChange={setScheduleId} isPast={isPast} disabled={unavailable} />
             )}
           </section>
 

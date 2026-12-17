@@ -150,11 +150,12 @@ export function RestaurantCard({ r }: { r: Restaurant }) {
   );
 }
 
-export function TourCard({ t }: { t: Tour }) {
+/** `search`: query string (không có "?") chuyển ngày/số khách đã chọn sang trang chi tiết. */
+export function TourCard({ t, search }: { t: Tour; search?: string }) {
   const base = t.kind === 'tour' ? '/tours' : '/experiences';
   return (
     <CardShell
-      to={`${base}/${t.slug}`}
+      to={`${base}/${t.slug}${search ? `?${search}` : ''}`}
       image={<SceneImage image={t.cover} className="size-full" label />}
       badges={
         <>

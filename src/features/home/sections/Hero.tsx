@@ -44,40 +44,75 @@ function KenBurns() {
 }
 
 type Kind = 'experience' | 'stay' | 'tour';
-const KINDS: { id: Kind; label: string }[] = [
-  { id: 'experience', label: 'Trải nghiệm' },
-  { id: 'stay', label: 'Lưu trú' },
-  { id: 'tour', label: 'Tour' },
+const KINDS: { id: Kind; label: string; dateLabel: string; cta: string; hint: string }[] = [
+  { id: 'experience', label: 'Trải nghiệm', dateLabel: 'Ngày trải nghiệm', cta: 'Tìm trải nghiệm', hint: 'Trải nghiệm còn chỗ đúng ngày bạn chọn' },
+  { id: 'stay', label: 'Lưu trú', dateLabel: 'Nhận phòng', cta: 'Tìm chỗ ở', hint: 'Nơi lưu trú còn phòng trong khoảng ngày bạn chọn' },
+  { id: 'tour', label: 'Tour', dateLabel: 'Ngày khởi hành', cta: 'Tìm tour', hint: 'Tour có lịch khởi hành còn chỗ đúng ngày bạn chọn' },
 ];
 
-/** Thanh đặt nhanh nổi ở đáy Hero. */
+function Counter({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
+  const id = `qb-${label}`;
+  return (
+    <span className="min-w-0">
+      <span className="block text-[10px] font-medium tracking-[0.2em] text-ivory/55 uppercase" id={id}>
+        {label}
+      </span>
+      <span className="flex items-center gap-2.5" role="group" aria-labelledby={id}>
+        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} className="grid size-6 place-items-center rounded-full border border-white/25 transition hover:bg-white/10 disabled:opacity-35" aria-label={`Bớt ${label.toLowerCase()}`}>
+          <Minus className="size-3" />
+        </button>
+        <span className="w-5 text-center text-sm font-medium tabular-nums" aria-live="polite">
+          {value}
+        </span>
+        <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} className="grid size-6 place-items-center rounded-full border border-white/25 transition hover:bg-white/10 disabled:opacity-35" aria-label={`Thêm ${label.toLowerCase()}`}>
+          <Plus className="size-3" />
+        </button>
+      </span>
+    </span>
+  );
+}
+
+/** Thanh đặt nhanh nổi ở đáy Hero. Mỗi loại dịch vụ có ô ngày, nhãn và nút riêng. */
 function QuickBookingBar() {
   const navigate = useNavigate();
   const search = useSearchStore();
   const today = todayISO();
   const [kind, setKind] = useState<Kind>('experience');
   const [date, setDate] = useState(() => (search.checkIn && search.checkIn >= today ? search.checkIn : addDays(today, 7)));
-  const [guests, setGuests] = useState(Math.max(1, search.adults));
+  const [checkOut, setCheckOut] = useState(() => (search.checkOut && search.checkOut > date ? search.checkOut : addDays(date, 1)));
+  const [adults, setAdults] = useState(Math.max(1, search.adults));
+  const [children, setChildren] = useState(Math.max(0, search.children));
+  const meta = KINDS.find((k) => k.id === kind)!;
+
+  const changeDate = (v: string) => {
+    setDate(v);
+    if (checkOut <= v) setCheckOut(addDays(v, 1));
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!date || date < today) {
-      toast.error('Vui lòng chọn ngày dự kiến từ hôm nay trở đi.');
+      toast.error(`Vui lòng chọn ${meta.dateLabel.toLowerCase()} từ hôm nay trở đi.`);
       return;
     }
     if (kind === 'stay') {
-      const checkOut = search.checkOut && search.checkOut > date ? search.checkOut : addDays(date, 1);
-      search.set({ checkIn: date, checkOut, adults: guests });
-      const q = new URLSearchParams({ checkIn: date, checkOut, adults: String(guests), children: String(search.children), rooms: String(search.rooms) });
+      if (!checkOut || checkOut <= date) {
+        toast.error('Ngày trả phòng phải sau ngày nhận phòng.');
+        return;
+      }
+      search.set({ checkIn: date, checkOut, adults, children });
+      const q = new URLSearchParams({ checkIn: date, checkOut, adults: String(adults), children: String(children), rooms: String(search.rooms) });
       navigate(`/stays?${q.toString()}`);
       return;
     }
-    search.set({ adults: guests });
-    navigate(kind === 'tour' ? '/tours' : '/experiences');
+    search.set({ adults, children });
+    const q = new URLSearchParams({ date, adults: String(adults), children: String(children) });
+    navigate(`${kind === 'tour' ? '/tours' : '/experiences'}?${q.toString()}`);
   };
 
   const cell = 'flex items-center gap-3 px-5 py-3 lg:py-0';
   const label = 'block text-[10px] font-medium tracking-[0.2em] text-ivory/55 uppercase';
+  const dateInput = 'w-full bg-transparent text-sm font-medium text-ivory outline-none [color-scheme:dark]';
   return (
     <form
       onSubmit={submit}
@@ -86,12 +121,13 @@ function QuickBookingBar() {
       className="grid w-full grid-cols-2 overflow-hidden rounded-[28px] border border-white/15 bg-abyss/45 text-ivory shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] backdrop-blur-xl lg:flex lg:h-[84px] lg:items-stretch lg:rounded-full lg:pl-3"
     >
       <fieldset className="col-span-2 flex items-center gap-1 border-b border-white/10 p-2 lg:border-r lg:border-b-0 lg:p-0 lg:pr-3">
-        <legend className="sr-only">Bạn muốn làm gì?</legend>
+        <legend className="sr-only">Bạn muốn tìm gì?</legend>
         {KINDS.map((k) => (
           <button
             key={k.id}
             type="button"
             aria-pressed={kind === k.id}
+            title={k.hint}
             onClick={() => setKind(k.id)}
             className={cn('relative flex-1 rounded-full px-3 py-2.5 text-sm whitespace-nowrap transition-colors sm:px-4 lg:flex-none', kind === k.id ? 'text-abyss' : 'text-ivory/75 hover:text-ivory')}
           >
@@ -100,31 +136,32 @@ function QuickBookingBar() {
           </button>
         ))}
       </fieldset>
-      <label className={cn(cell, 'border-r border-white/10 lg:min-w-[190px]')}>
-        <CalendarDays className="size-5 shrink-0 text-dawn" strokeWidth={1.5} />
+      <label className={cn(cell, 'border-r border-white/10 lg:min-w-[170px]', kind !== 'stay' && 'col-span-2 border-r-0 border-b border-white/10 lg:border-r lg:border-b-0')}>
+        <CalendarDays className={cn('size-5 shrink-0 text-dawn', kind === 'stay' && 'max-sm:hidden')} strokeWidth={1.5} />
         <span className="min-w-0 flex-1">
-          <span className={label}>Ngày dự kiến</span>
-          <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="w-full bg-transparent text-sm font-medium text-ivory outline-none [color-scheme:dark]" aria-label="Ngày dự kiến" />
+          <span className={label}>{meta.dateLabel}</span>
+          <input type="date" min={today} value={date} onChange={(e) => changeDate(e.target.value)} className={dateInput} aria-label={meta.dateLabel} />
         </span>
       </label>
-      <div className={cn(cell, 'lg:min-w-[190px]')}>
-        <Users className="size-5 shrink-0 text-dawn" strokeWidth={1.5} />
-        <span className="min-w-0 flex-1">
-          <span className={label} id="qb-guests">Số người</span>
-          <span className="flex items-center gap-3" role="group" aria-labelledby="qb-guests">
-            <button type="button" onClick={() => setGuests((g) => Math.max(1, g - 1))} className="grid size-6 place-items-center rounded-full border border-white/25 transition hover:bg-white/10" aria-label="Bớt một người">
-              <Minus className="size-3" />
-            </button>
-            <span className="w-5 text-center text-sm font-medium tabular-nums" aria-live="polite">{guests}</span>
-            <button type="button" onClick={() => setGuests((g) => Math.min(30, g + 1))} className="grid size-6 place-items-center rounded-full border border-white/25 transition hover:bg-white/10" aria-label="Thêm một người">
-              <Plus className="size-3" />
-            </button>
+      {kind === 'stay' && (
+        <label className={cn(cell, 'border-white/10 lg:min-w-[170px] lg:border-r')}>
+          <CalendarDays className="size-5 shrink-0 text-dawn max-sm:hidden" strokeWidth={1.5} />
+          <span className="min-w-0 flex-1">
+            <span className={label}>Trả phòng</span>
+            <input type="date" min={addDays(date, 1)} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} className={dateInput} aria-label="Trả phòng" />
           </span>
+        </label>
+      )}
+      <div className={cn(cell, 'col-span-2 border-t border-white/10 lg:border-t-0')}>
+        <Users className="size-5 shrink-0 text-dawn" strokeWidth={1.5} />
+        <span className="flex flex-1 gap-6">
+          <Counter label="Người lớn" value={adults} min={1} max={30} onChange={setAdults} />
+          <Counter label="Trẻ em" value={children} min={0} max={20} onChange={setChildren} />
         </span>
       </div>
       <div className="col-span-2 p-2 lg:ml-auto lg:p-2">
-        <button type="submit" className="group flex h-full min-h-12 w-full items-center justify-center gap-2 rounded-full bg-dawn px-8 text-sm font-semibold text-abyss transition hover:bg-[#e69a4e] lg:w-auto">
-          <Compass className="size-4" /> Khám phá
+        <button type="submit" className="group flex h-full min-h-12 w-full items-center justify-center gap-2 rounded-full bg-dawn px-8 text-sm font-semibold whitespace-nowrap text-abyss transition hover:bg-[#e69a4e] lg:w-auto">
+          <Compass className="size-4" /> {meta.cta}
           <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-1" />
         </button>
       </div>

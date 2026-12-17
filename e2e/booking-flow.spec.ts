@@ -151,3 +151,42 @@ test('lối vào "Tra cứu đơn" ở khu vực hỗ trợ', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1, name: 'Tra cứu đơn' })).toBeVisible();
   await expect(page.getByText(/trình duyệt hiện tại/)).toBeVisible();
 });
+
+test('thanh tìm kiếm trang chủ: đổi loại dịch vụ thì đổi ô nhập; có trẻ em; tour lọc theo ngày và mang số khách sang chi tiết', async ({ page }) => {
+  await open(page, '/');
+  const bar = page.getByRole('search', { name: 'Tìm và đặt nhanh' });
+  await expect(bar.getByText('Ngày trải nghiệm')).toBeVisible();
+  await expect(bar.getByRole('button', { name: /Tìm trải nghiệm/ })).toBeVisible();
+
+  await bar.getByRole('button', { name: 'Lưu trú' }).click();
+  await expect(bar.getByLabel('Nhận phòng')).toBeVisible();
+  await expect(bar.getByLabel('Trả phòng')).toBeVisible();
+  await expect(bar.getByRole('button', { name: /Tìm chỗ ở/ })).toBeVisible();
+
+  await bar.getByRole('button', { name: 'Tour', exact: true }).click();
+  await expect(bar.getByLabel('Trả phòng')).toHaveCount(0);
+  await expect(bar.getByText('Ngày khởi hành')).toBeVisible();
+  await bar.getByRole('button', { name: 'Thêm trẻ em' }).click();
+  await bar.getByRole('button', { name: /Tìm tour/ }).click();
+
+  await expect(page).toHaveURL(/#\/tours\?date=\d{4}-\d{2}-\d{2}&adults=2&children=1/);
+  const filter = page.getByTestId('tour-date-filter');
+  await expect(filter).toContainText('2 người lớn, 1 trẻ em');
+  const card = page.locator('a[href*="#/tours/"]').first();
+  await expect(card).toHaveAttribute('href', /\?date=.*&adults=2&children=1/);
+  await card.click();
+  await expect(page.getByRole('radiogroup', { name: 'Lịch khởi hành' }).getByRole('radio', { checked: true })).toHaveCount(1);
+  await expect(page.getByText(/^Khởi hành/).first()).toBeVisible();
+  // Số trẻ em mang sang = 1 nên nút giảm đang bật
+  await expect(page.getByRole('button', { name: 'Giảm Trẻ em' })).toBeEnabled();
+});
+
+test('thanh tìm kiếm trang chủ: lưu trú chuyển đủ ngày và số trẻ em', async ({ page }) => {
+  await open(page, '/');
+  const bar = page.getByRole('search', { name: 'Tìm và đặt nhanh' });
+  await bar.getByRole('button', { name: 'Lưu trú' }).click();
+  await bar.getByRole('button', { name: 'Thêm trẻ em' }).click();
+  await bar.getByRole('button', { name: 'Thêm trẻ em' }).click();
+  await bar.getByRole('button', { name: /Tìm chỗ ở/ }).click();
+  await expect(page).toHaveURL(/#\/stays\?checkIn=.*&checkOut=.*&adults=2&children=2/);
+});

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { RotateCcw } from 'lucide-react';
+import { CalendarDays, RotateCcw, X } from 'lucide-react';
 import { PageHero } from '@/components/layout/PageHero';
 import { TourCard } from '@/components/booking/ServiceCards';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,8 @@ import { db } from '@/database/db';
 import { EXPERIENCE_CATEGORY_LABEL } from '@/constants/labels';
 import { usePageTitle } from '@/app/SeoManager';
 import { cn, matchText } from '@/utils/format';
+import { scheduleLoad } from '@/services/inventoryService';
+import { formatDate, nowHHmm, todayISO } from '@/utils/date';
 import type { ExperienceCategory } from '@/types/models';
 
 type Sort = 'featured' | 'price_asc' | 'price_desc' | 'rating' | 'duration';
@@ -29,6 +31,14 @@ export default function ToursPage() {
   usePageTitle(isExp ? 'Trải nghiệm biển' : 'Tour du lịch');
 
   const category = (params.get('category') ?? '') as ExperienceCategory | '';
+  // Ngày & số khách từ thanh tìm kiếm trang chủ (hoặc ô ngày bên dưới)
+  const today = todayISO();
+  const rawDate = params.get('date') ?? '';
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate >= today ? rawDate : '';
+  const adults = Math.max(1, Number(params.get('adults')) || 1);
+  const children = Math.max(0, Number(params.get('children')) || 0);
+  const guests = adults + children;
+  const guestSearch = date ? new URLSearchParams({ date, adults: String(adults), children: String(children) }).toString() : undefined;
   const [q, setQ] = useState('');
   const [maxPrice, setMaxPrice] = useState(0);
   const [duration, setDuration] = useState<Duration>('');
@@ -40,21 +50,43 @@ export default function ToursPage() {
     else next.delete('category');
     setParams(next, { replace: true });
   };
+  const setDate = (d: string) => {
+    const next = new URLSearchParams(params);
+    if (d) {
+      next.set('date', d);
+      if (!next.get('adults')) next.set('adults', '2');
+    } else ['date', 'adults', 'children'].forEach((k) => next.delete(k));
+    setParams(next, { replace: true });
+  };
   const reset = () => {
     setQ('');
     setMaxPrice(0);
     setDuration('');
     setSort('featured');
-    setCategory('');
+    setParams(new URLSearchParams(), { replace: true });
   };
+
+  /** Số chỗ còn lại lớn nhất trong ngày đã chọn, theo tour (chỉ lịch còn mở, chưa qua giờ). */
+  const remainingByTour = useLive(async () => {
+    if (!date) return null;
+    const now = nowHHmm();
+    const out = new Map<string, number>();
+    for (const sc of await db.tourSchedules.where('date').equals(date).toArray()) {
+      if (sc.status !== 'open' || (sc.date === today && sc.startTime <= now)) continue;
+      const remaining = sc.capacity - (await scheduleLoad(sc));
+      out.set(sc.tourId, Math.max(out.get(sc.tourId) ?? 0, remaining));
+    }
+    return out;
+  }, [date, today]);
 
   const all = useLive(() => db.tours.filter((t) => t.status === 'active' && t.moderation === 'approved').toArray(), []);
   const scoped = useMemo(() => (all ?? []).filter((t) => (isExp ? true : t.kind === 'tour')), [all, isExp]);
   const categories = useMemo(() => [...new Set(scoped.map((t) => t.category))], [scoped]);
 
   const results = useMemo(() => {
-    if (!all) return undefined;
+    if (!all || (date && !remainingByTour)) return undefined;
     const list = scoped.filter((t) => {
+      if (date && ((remainingByTour?.get(t.id) ?? 0) < guests || t.maxGuests < guests)) return false;
       if (category && t.category !== category) return false;
       if (q && !matchText(`${t.name} ${t.shortDescription} ${EXPERIENCE_CATEGORY_LABEL[t.category]}`, q)) return false;
       if (maxPrice && t.priceAdult > maxPrice) return false;
@@ -72,7 +104,7 @@ export default function ToursPage() {
       duration: (a, b) => a.durationHours - b.durationHours,
     };
     return [...list].sort(sorters[sort]);
-  }, [all, scoped, category, q, maxPrice, duration, sort]);
+  }, [all, scoped, category, q, maxPrice, duration, sort, date, remainingByTour, guests]);
 
   return (
     <>
@@ -109,6 +141,11 @@ export default function ToursPage() {
         )}
 
         <div className="mb-6 flex flex-wrap items-center gap-3">
+          <label className="flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-3 text-sm">
+            <CalendarDays className="size-4 text-ocean" />
+            <span className="sr-only">Ngày khởi hành</span>
+            <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="bg-transparent outline-none" aria-label="Ngày khởi hành" />
+          </label>
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={isExp ? 'Tìm trải nghiệm…' : 'Tìm tour…'} className="h-10 w-full sm:w-64" aria-label="Tìm kiếm" />
           <NativeSelect value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="h-10 w-auto" aria-label="Giá người lớn tối đa">
             <option value={0}>Mọi mức giá</option>
@@ -133,17 +170,29 @@ export default function ToursPage() {
             <option value="duration">Thời lượng ngắn nhất</option>
           </NativeSelect>
         </div>
+        {date && (
+          <p className="mb-4 flex flex-wrap items-center gap-2 rounded-2xl bg-aqua/15 px-4 py-3 text-sm text-ocean-deep" data-testid="tour-date-filter">
+            Còn chỗ khởi hành ngày <strong>{formatDate(date)}</strong> cho {adults} người lớn{children ? `, ${children} trẻ em` : ''}
+            <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setDate('')}>
+              <X /> Bỏ lọc ngày
+            </Button>
+          </p>
+        )}
         <p className="mb-5 text-sm text-muted">{results ? <strong className="text-ocean-deep">{results.length} {isExp ? 'trải nghiệm' : 'tour'}</strong> : 'Đang tải…'}</p>
 
         {!results ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="aspect-[4/5]" />)}</div>
         ) : results.length === 0 ? (
-          <EmptyState title="Chưa có kết quả phù hợp" description="Thử chọn danh mục khác hoặc bỏ bớt bộ lọc." action={<Button onClick={reset}>Xoá bộ lọc</Button>} />
+          <EmptyState
+            title="Chưa có kết quả phù hợp"
+            description={date ? `Không có lịch khởi hành ngày ${formatDate(date)} còn đủ chỗ cho ${guests} khách. Thử ngày khác hoặc bỏ bớt bộ lọc.` : 'Thử chọn danh mục khác hoặc bỏ bớt bộ lọc.'}
+            action={<Button onClick={reset}>Xoá bộ lọc</Button>}
+          />
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((t, i) => (
               <motion.div key={t.id} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: (i % 6) * 0.04 }}>
-                <TourCard t={t} />
+                <TourCard t={t} search={guestSearch} />
               </motion.div>
             ))}
           </div>
