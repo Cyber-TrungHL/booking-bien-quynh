@@ -115,6 +115,3 @@ export function photoById(id: string): StockPhoto {
   return byId[id];
 }
 
-export function photoCredit(p: StockPhoto): string {
-  return `Ảnh minh hoạ – ${p.place}. Ảnh: ${p.author} (${p.license}), Wikimedia Commons`;
-}

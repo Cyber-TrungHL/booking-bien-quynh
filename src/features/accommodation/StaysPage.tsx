@@ -7,7 +7,7 @@ import { SearchBox } from '@/components/booking/SearchBox';
 import { PropertyCard, RatingStars } from '@/components/booking/ServiceCards';
 import { SceneImage } from '@/components/media/SceneImage';
 import { Button } from '@/components/ui/button';
-import { Checkbox, EmptyState, Skeleton, Badge, DemoBadge } from '@/components/ui/primitives';
+import { Checkbox, EmptyState, Skeleton, Badge } from '@/components/ui/primitives';
 import { Input, NativeSelect } from '@/components/ui/form';
 import { Drawer } from '@/components/ui/dialog';
 import { DEFAULT_FILTERS, useStaySearch, type StayFilters } from './useStaySearch';
@@ -227,12 +227,11 @@ export default function StaysPage() {
                   <motion.li key={r.p.id} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
                     <Link to={`/stays/${r.p.slug}${qs}`} className="group grid gap-4 overflow-hidden rounded-3xl border border-line bg-white p-3 transition hover:shadow-lift sm:grid-cols-[260px_1fr_auto]" data-cursor="hover">
                       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-auto sm:h-full">
-                        <SceneImage image={r.p.cover} className="size-full transition-transform duration-700 group-hover:scale-110" label />
+                        <SceneImage image={r.p.cover} className="size-full transition-transform duration-700 group-hover:scale-110" />
                       </div>
                       <div className="py-2">
                         <div className="flex flex-wrap gap-1.5">
                           <Badge tone="primary">{PROPERTY_TYPE_LABEL[r.p.type]}</Badge>
-                          <DemoBadge />
                           {r.p.seaView && <Badge tone="info">Hướng biển</Badge>}
                         </div>
                         <h3 className="mt-2 text-xl font-bold text-ocean-deep">{r.p.name}</h3>

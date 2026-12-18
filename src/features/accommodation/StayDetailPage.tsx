@@ -10,7 +10,7 @@ import { PropertyCard, RatingStars, FavoriteButton } from '@/components/booking/
 import { ReviewsList } from '@/components/booking/ReviewsList';
 import { PriceSummary } from '@/components/booking/PriceSummary';
 import { Button } from '@/components/ui/button';
-import { Badge, Card, DemoBadge, EmptyState, Skeleton } from '@/components/ui/primitives';
+import { Badge, Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { Stepper } from '@/components/ui/form';
 import { useLive, useSettings } from '@/hooks/useData';
 import { db } from '@/database/db';
@@ -163,7 +163,6 @@ export default function StayDetailPage() {
             <div className="flex flex-wrap gap-2">
               <Badge tone="primary">{PROPERTY_TYPE_LABEL[p.type]}</Badge>
               <Badge tone="warning">{'★'.repeat(p.stars)}</Badge>
-              <DemoBadge />
               {p.seaView && <Badge tone="info">Hướng biển</Badge>}
             </div>
             <h1 className="mt-3 font-serif text-4xl font-semibold text-ocean-deep sm:text-5xl">{p.name}</h1>

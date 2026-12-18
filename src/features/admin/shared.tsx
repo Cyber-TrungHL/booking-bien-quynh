@@ -45,7 +45,7 @@ export function useRun() {
 export function ImagePicker({ value, onChange, label = 'Hình ảnh' }: { value: ImageRef; onChange: (v: ImageRef) => void; label?: string }) {
   return (
     <div className="grid gap-3 sm:grid-cols-[160px_1fr]">
-      <SceneImage image={value} className="aspect-[4/3] rounded-xl" label />
+      <SceneImage image={value} className="aspect-[4/3] rounded-xl" />
       <div className="grid gap-2 sm:grid-cols-2">
         <Field label={`${label} – cảnh minh hoạ`}>
           {(id) => (

@@ -6,7 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, TextReveal } from '@/components/animations/Effects';
 import { useReducedMotion } from '@/hooks/useMotion';
-import { photoById, photoCredit, photoUrl, type StockPhoto } from '@/data/photos';
+import { photoById, photoUrl, type StockPhoto } from '@/data/photos';
 import { cn } from '@/utils/format';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -41,16 +41,13 @@ function Photo({ p, className, active, dim }: { p: StockPhoto; className?: strin
       <div className="parallax-inner absolute -inset-y-[12%] inset-x-0">
         <img
           src={photoUrl(p)}
-          alt={photoCredit(p)}
+          alt={p.place}
           loading="lazy"
           decoding="async"
           className={cn('size-full object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.06]', active && 'scale-[1.04]')}
           style={{ objectPosition: p.position ?? '50% 50%' }}
         />
       </div>
-      <figcaption className="absolute bottom-3 left-3 max-w-[85%] truncate rounded-full bg-abyss/45 px-2.5 py-1 text-[10px] text-ivory/90 backdrop-blur" title={photoCredit(p)}>
-        Ảnh minh hoạ · {p.place}
-      </figcaption>
     </figure>
   );
 }

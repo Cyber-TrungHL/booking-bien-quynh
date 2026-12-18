@@ -48,7 +48,7 @@ export default function AboutPage() {
     <div ref={root}>
       <section className="about-hero relative flex min-h-[88svh] items-end overflow-hidden bg-navy pb-28 text-white md:pb-40 lg:pb-48">
         <div className="about-hero-bg absolute inset-0 opacity-70">
-          <SceneImage scene="sunrise" seed={3} className="size-full" label />
+          <SceneImage scene="sunrise" seed={3} className="size-full" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-navy/20" />
         <FloatingParticles />
@@ -70,7 +70,7 @@ export default function AboutPage() {
             <div className="sticky top-24 aspect-[4/5] overflow-hidden rounded-[2rem] shadow-lift">
               {about.sections.map((s, i) => (
                 <div key={s.title} className="about-image absolute inset-0" style={{ opacity: i === 0 ? 1 : 0 }}>
-                  <SceneImage scene={s.scene} seed={i + 11} className="size-full" label alt={s.title} />
+                  <SceneImage scene={s.scene} seed={i + 11} className="size-full" alt={s.title} />
                 </div>
               ))}
             </div>
@@ -78,7 +78,7 @@ export default function AboutPage() {
           <div>
             {about.sections.map((s, i) => (
               <article key={s.title} className="about-panel flex min-h-[60svh] flex-col justify-center py-10">
-                <SceneImage scene={s.scene} seed={i + 11} className="mb-6 aspect-video rounded-3xl lg:hidden" label alt={s.title} />
+                <SceneImage scene={s.scene} seed={i + 11} className="mb-6 aspect-video rounded-3xl lg:hidden" alt={s.title} />
                 <Reveal>
                   <p className="font-display text-sm font-bold text-turquoise">{String(i + 1).padStart(2, '0')}</p>
                   <h2 className="mt-2 font-serif text-3xl font-semibold text-ocean-deep sm:text-4xl">{s.title}</h2>

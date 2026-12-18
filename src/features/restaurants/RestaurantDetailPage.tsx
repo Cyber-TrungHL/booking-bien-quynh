@@ -8,7 +8,7 @@ import { FavoriteButton, RatingStars } from '@/components/booking/ServiceCards';
 import { ReviewsList } from '@/components/booking/ReviewsList';
 import { RestaurantSlotOptions } from '@/components/booking/BookingPickers';
 import { Button } from '@/components/ui/button';
-import { Badge, Card, DemoBadge, EmptyState, Skeleton } from '@/components/ui/primitives';
+import { Badge, Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { Stepper, Textarea } from '@/components/ui/form';
 import { useLive } from '@/hooks/useData';
 import { db } from '@/database/db';
@@ -133,7 +133,6 @@ export default function RestaurantDetailPage() {
           <div>
             <div className="flex flex-wrap gap-2">
               <Badge tone="sand">{r.cuisine}</Badge>
-              <DemoBadge />
               {r.featured && <Badge tone="primary">Nổi bật</Badge>}
             </div>
             <h1 className="mt-3 font-serif text-4xl font-semibold text-ocean-deep sm:text-5xl">{r.name}</h1>

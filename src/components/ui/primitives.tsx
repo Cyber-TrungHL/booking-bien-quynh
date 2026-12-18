@@ -44,14 +44,6 @@ export function Badge({ tone = 'neutral', className, children, dot }: { tone?: B
   );
 }
 
-export function DemoBadge({ className }: { className?: string }) {
-  return (
-    <Badge tone="sand" className={cn('tracking-wide uppercase', className)}>
-      Mẫu
-    </Badge>
-  );
-}
-
 /* ---------------- Skeleton / Empty ---------------- */
 export function Skeleton({ className }: { className?: string }) {
   return <div className={cn('skeleton rounded-xl', className)} aria-hidden />;

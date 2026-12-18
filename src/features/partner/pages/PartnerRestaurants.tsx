@@ -345,7 +345,7 @@ export default function PartnerRestaurants() {
       {r && (
         <>
           <Card className="mb-6 flex flex-col overflow-hidden md:flex-row">
-            <SceneImage image={r.cover} className="aspect-[16/9] w-full md:aspect-auto md:w-72" label />
+            <SceneImage image={r.cover} className="aspect-[16/9] w-full md:aspect-auto md:w-72" />
             <div className="flex-1 space-y-2 p-5">
               <div className="flex flex-wrap gap-2">
                 <Badge tone={r.moderation === 'approved' ? 'success' : 'warning'}>{MODERATION_LABEL[r.moderation]}</Badge>

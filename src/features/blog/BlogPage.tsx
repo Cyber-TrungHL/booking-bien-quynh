@@ -18,7 +18,7 @@ import type { BlogPost } from '@/types/models';
 export function BlogCard({ post, large }: { post: BlogPost; large?: boolean }) {
   return (
     <Link to={`/blog/${post.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-lift" data-cursor="hover">
-      <SceneImage image={post.cover} className={cn('w-full', large ? 'aspect-[16/9]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-700 group-hover:scale-105" label />
+      <SceneImage image={post.cover} className={cn('w-full', large ? 'aspect-[16/9]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-700 group-hover:scale-105" />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
           <Badge tone="sand">{post.category}</Badge>

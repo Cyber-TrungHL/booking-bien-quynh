@@ -98,7 +98,6 @@ export function BookingManageDrawer({ bookingId, onClose, area }: { bookingId: s
               <BookingStatusBadge status={b.status} />
               <PaymentStatusBadge status={b.paymentStatus} />
               <Badge tone="sand">{SERVICE_KIND_LABEL[b.kind]}</Badge>
-              {b.isDemo && <Badge>Dữ liệu demo</Badge>}
             </div>
 
             <section className="rounded-2xl bg-slate-50 p-4 text-sm">

@@ -86,7 +86,7 @@ function PropertyDrawer({ propertyId, onClose }: { propertyId: string | null; on
     <Drawer open={!!propertyId} onOpenChange={(o) => !o && onClose()} title={p?.name ?? 'Cơ sở lưu trú'}>
       {p && data && (
         <div className="space-y-6">
-          <SceneImage image={p.cover} className="aspect-video rounded-2xl" label />
+          <SceneImage image={p.cover} className="aspect-video rounded-2xl" />
           <div className="flex flex-wrap gap-2">
             <ModerationBadge status={p.moderation} />
             <Badge tone="sand">{PROPERTY_TYPE_LABEL[p.type]}</Badge>

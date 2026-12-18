@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { useReducedMotion } from '@/hooks/useMotion';
 import { OceanWaves } from '@/components/animations/Effects';
 import { useSearchStore } from '@/stores/uiStore';
-import { photoById, photoCredit, photoUrl, type StockPhoto } from '@/data/photos';
+import { photoById, photoUrl, type StockPhoto } from '@/data/photos';
 import { addDays, todayISO } from '@/utils/date';
 import { cn } from '@/utils/format';
 
@@ -29,16 +29,13 @@ function KenBurns() {
         <motion.div key={frame.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.8, ease: 'easeInOut' }}>
           <img
             src={photoUrl(frame)}
-            alt={photoCredit(frame)}
+            alt={frame.place}
             fetchPriority={i === 0 ? 'high' : undefined}
             className="absolute inset-0 size-full object-cover will-change-transform"
             style={{ objectPosition: frame.position ?? '50% 50%', animation: reduced ? undefined : 'kenburns 14s ease-out forwards' }}
           />
         </motion.div>
       </AnimatePresence>
-      <p className="absolute top-24 right-4 z-10 hidden max-w-[40%] truncate text-[10px] tracking-wide text-ivory/60 md:block" title={photoCredit(frame)}>
-        Ảnh minh hoạ · {frame.place} · {frame.author} ({frame.license})
-      </p>
     </>
   );
 }

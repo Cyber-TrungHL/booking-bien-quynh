@@ -5,7 +5,7 @@ import { Clock, Heart, MapPin, Star, Users, Waves } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { Destination, Property, Restaurant, Tour, ServiceKind } from '@/types/models';
 import { SceneImage } from '@/components/media/SceneImage';
-import { Badge, DemoBadge } from '@/components/ui/primitives';
+import { Badge } from '@/components/ui/primitives';
 import { TiltCard } from '@/components/animations/Effects';
 import { useFavorites } from '@/hooks/useData';
 import { useAuthStore } from '@/stores/authStore';
@@ -85,11 +85,10 @@ export function PropertyCard({ p, fromPrice, available, query = '' }: { p: Prope
   return (
     <CardShell
       to={`/stays/${p.slug}${query}`}
-      image={<SceneImage image={p.cover} className="size-full" label />}
+      image={<SceneImage image={p.cover} className="size-full" />}
       badges={
         <>
           <Badge tone="primary" className="bg-white/90">{PROPERTY_TYPE_LABEL[p.type]}</Badge>
-          <DemoBadge />
         </>
       }
       fav={<FavoriteButton kind="stay" refId={p.id} />}
@@ -126,11 +125,10 @@ export function RestaurantCard({ r }: { r: Restaurant }) {
   return (
     <CardShell
       to={`/restaurants/${r.slug}`}
-      image={<SceneImage image={r.cover} className="size-full" label />}
+      image={<SceneImage image={r.cover} className="size-full" />}
       badges={
         <>
           <Badge tone="sand">{r.cuisine}</Badge>
-          <DemoBadge />
         </>
       }
       fav={<FavoriteButton kind="restaurant" refId={r.id} />}
@@ -156,11 +154,10 @@ export function TourCard({ t, search }: { t: Tour; search?: string }) {
   return (
     <CardShell
       to={`${base}/${t.slug}${search ? `?${search}` : ''}`}
-      image={<SceneImage image={t.cover} className="size-full" label />}
+      image={<SceneImage image={t.cover} className="size-full" />}
       badges={
         <>
           <Badge tone="primary" className="bg-white/90">{EXPERIENCE_CATEGORY_LABEL[t.category]}</Badge>
-          <DemoBadge />
         </>
       }
       fav={<FavoriteButton kind="tour" refId={t.id} />}

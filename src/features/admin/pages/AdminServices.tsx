@@ -101,7 +101,7 @@ export default function AdminServices() {
       <Drawer open={!!selected} onOpenChange={(o) => !o && setSel(null)} title={selected?.name ?? 'Dịch vụ'}>
         {selected && sel && (
           <div className="space-y-5">
-            <SceneImage image={selected.cover} className="aspect-video rounded-2xl" label />
+            <SceneImage image={selected.cover} className="aspect-video rounded-2xl" />
             <ModerationBadge status={selected.moderation} />
             <p className="text-sm text-ink/80">{selected.description}</p>
             <p className="text-xs text-muted">Đối tác: {selected.partnerName}</p>

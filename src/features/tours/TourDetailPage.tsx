@@ -8,7 +8,7 @@ import { ReviewsList } from '@/components/booking/ReviewsList';
 import { PriceSummary } from '@/components/booking/PriceSummary';
 import { TourScheduleOptions } from '@/components/booking/BookingPickers';
 import { Button } from '@/components/ui/button';
-import { Badge, Card, DemoBadge, EmptyState, Skeleton } from '@/components/ui/primitives';
+import { Badge, Card, EmptyState, Skeleton } from '@/components/ui/primitives';
 import { Stepper } from '@/components/ui/form';
 import { useLive, useSettings } from '@/hooks/useData';
 import { db } from '@/database/db';
@@ -152,7 +152,6 @@ export default function TourDetailPage() {
             <div className="flex flex-wrap gap-2">
               <Badge tone="teal">{EXPERIENCE_CATEGORY_LABEL[t.category]}</Badge>
               <Badge tone="primary">{t.kind === 'tour' ? 'Tour' : 'Trải nghiệm'}</Badge>
-              <DemoBadge />
             </div>
             <h1 className="mt-3 font-serif text-4xl font-semibold text-ocean-deep sm:text-5xl">{t.name}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-muted">

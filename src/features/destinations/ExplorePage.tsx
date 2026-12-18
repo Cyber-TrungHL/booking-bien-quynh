@@ -73,7 +73,7 @@ export default function ExplorePage() {
     <div ref={root}>
       <section className="explore-hero relative flex min-h-[100svh] items-center overflow-hidden bg-navy text-white">
         <div className="explore-bg absolute inset-0 opacity-75">
-          <SceneImage scene="aerial" seed={7} className="size-full" label />
+          <SceneImage scene="aerial" seed={7} className="size-full" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-ocean-deep/40 to-navy" />
         <FloatingParticles />
@@ -145,7 +145,7 @@ export default function ExplorePage() {
                   <p className="font-display text-sm font-bold text-ocean">{m.time}</p>
                   <h3 className="mt-1 font-serif text-2xl text-ocean-deep">{m.title}</h3>
                 </div>
-                <SceneImage scene={m.scene} seed={m.seed} className="aspect-[4/3] rounded-2xl" label alt={m.title} />
+                <SceneImage scene={m.scene} seed={m.seed} className="aspect-[4/3] rounded-2xl" alt={m.title} />
               </div>
             </li>
           ))}

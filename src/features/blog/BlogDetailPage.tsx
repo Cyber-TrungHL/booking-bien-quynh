@@ -125,7 +125,7 @@ export default function BlogDetailPage() {
         <p className="mt-4 text-lg leading-8 text-muted">{post.excerpt}</p>
       </div>
       <div className="container-x mt-8 max-w-5xl">
-        <SceneImage image={post.cover} className="aspect-[16/8] rounded-[2rem]" label />
+        <SceneImage image={post.cover} className="aspect-[16/8] rounded-[2rem]" />
       </div>
       <div className="container-x mt-10 max-w-3xl">
         <SimpleMarkdown content={post.content} />

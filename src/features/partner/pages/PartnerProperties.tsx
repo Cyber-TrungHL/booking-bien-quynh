@@ -240,7 +240,7 @@ export default function PartnerProperties() {
       <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
         {(properties ?? []).map((p) => (
           <Card key={p.id} className="overflow-hidden">
-            <SceneImage image={p.cover} className="aspect-[16/9] w-full" label />
+            <SceneImage image={p.cover} className="aspect-[16/9] w-full" />
             <div className="space-y-3 p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="sand">{PROPERTY_TYPE_LABEL[p.type]}</Badge>

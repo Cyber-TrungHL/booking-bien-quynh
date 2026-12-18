@@ -54,7 +54,6 @@ export function ReviewsList({ serviceId }: { serviceId: string }) {
                   <p className="text-xs text-muted">{formatDate(r.createdAt)}</p>
                 </div>
                 <Badge tone="warning">{r.rating}★</Badge>
-                {r.isDemo && <Badge>Demo</Badge>}
               </div>
               <p className="mt-3 font-semibold">{r.title}</p>
               <p className="mt-1 text-sm leading-6 text-ink/80">{r.content}</p>

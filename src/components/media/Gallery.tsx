@@ -24,7 +24,7 @@ export function Gallery({ images }: { images: ImageRef[] }) {
       <div className="hidden h-[460px] grid-cols-4 grid-rows-2 gap-3 overflow-hidden rounded-[28px] md:grid">
         {imgs.slice(0, 5).map((img, i) => (
           <button key={i} onClick={() => show(i)} className={`group relative overflow-hidden ${i === 0 ? 'col-span-2 row-span-2' : ''}`} aria-label={`Xem ảnh ${i + 1} toàn màn hình`}>
-            <SceneImage image={img} className="size-full transition-transform duration-700 group-hover:scale-105" label={i === 0} />
+            <SceneImage image={img} className="size-full transition-transform duration-700 group-hover:scale-105" />
             {i === 4 && imgs.length > 5 && <span className="absolute inset-0 grid place-items-center bg-black/45 text-lg font-semibold text-white">+{imgs.length - 5} ảnh</span>}
           </button>
         ))}
@@ -37,7 +37,7 @@ export function Gallery({ images }: { images: ImageRef[] }) {
           {imgs.map((img, i) => (
             <SwiperSlide key={i}>
               <button className="block aspect-[4/3] w-full" onClick={() => show(i)} aria-label={`Xem ảnh ${i + 1}`}>
-                <SceneImage image={img} className="size-full" label />
+                <SceneImage image={img} className="size-full" />
               </button>
             </SwiperSlide>
           ))}
@@ -58,7 +58,7 @@ export function Gallery({ images }: { images: ImageRef[] }) {
               {imgs.map((img, i) => (
                 <SwiperSlide key={i} className="!flex items-center justify-center p-4 sm:p-16">
                   <div className="swiper-zoom-container">
-                    <SceneImage image={img} className="aspect-[16/10] w-[min(92vw,1200px)] rounded-2xl" label />
+                    <SceneImage image={img} className="aspect-[16/10] w-[min(92vw,1200px)] rounded-2xl" />
                   </div>
                 </SwiperSlide>
               ))}

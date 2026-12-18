@@ -118,7 +118,6 @@ export default function PartnerReviews() {
                 <div className="flex gap-2">
                   {r.status === 'reported' && <Badge tone="warning">Đã báo cáo</Badge>}
                   {r.status === 'hidden' && <Badge tone="danger">Đã ẩn</Badge>}
-                  {r.isDemo && <Badge>Demo</Badge>}
                 </div>
               </div>
               <p className="mt-3 text-sm leading-6 text-ink/80">{r.content}</p>

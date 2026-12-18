@@ -6,7 +6,7 @@ import { Reveal, TextReveal } from '@/components/animations/Effects';
 import { useLive } from '@/hooks/useData';
 import { useReducedMotion } from '@/hooks/useMotion';
 import { db } from '@/database/db';
-import { photoById, photoCredit, photoUrl } from '@/data/photos';
+import { photoById, photoUrl } from '@/data/photos';
 import { formatDate } from '@/utils/date';
 import { cn } from '@/utils/format';
 
@@ -131,7 +131,7 @@ const INVITE = photoById('quy-nhon-boat');
 export function Invitation() {
   return (
     <section className="relative isolate overflow-hidden bg-abyss text-ivory md:-mb-24" aria-labelledby="invite-title">
-      <img src={photoUrl(INVITE)} alt={photoCredit(INVITE)} loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-55" style={{ objectPosition: INVITE.position }} />
+      <img src={photoUrl(INVITE)} alt={INVITE.place} loading="lazy" className="absolute inset-0 -z-10 size-full object-cover opacity-55" style={{ objectPosition: INVITE.position }} />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-abyss via-abyss/50 to-abyss/30" />
       <div className="container-x flex min-h-[80svh] flex-col items-center justify-center py-28 text-center">
         <p className="text-[11px] font-medium tracking-[0.32em] text-dawn uppercase">Hẹn bạn ở Quỳnh</p>
@@ -150,7 +150,6 @@ export function Invitation() {
             </Link>
           </div>
         </Reveal>
-        <p className="absolute top-24 right-4 text-[10px] text-ivory/45" title={photoCredit(INVITE)}>Ảnh minh hoạ · {INVITE.place}</p>
       </div>
     </section>
   );

@@ -233,7 +233,7 @@ export function GalleryEditor() {
       <div className="grid gap-4 md:grid-cols-2">
         {draft.map((g, i) => (
           <div key={i} className="space-y-2 rounded-2xl border border-line p-3">
-            <SceneImage image={{ scene: g.scene, seed: g.seed, url: g.url, alt: g.caption }} className="aspect-video rounded-xl" label />
+            <SceneImage image={{ scene: g.scene, seed: g.seed, url: g.url, alt: g.caption }} className="aspect-video rounded-xl" />
             <div className="grid grid-cols-2 gap-2">
               <ScenePick value={g.scene} onChange={(scene) => set(i, { scene })} />
               <Field label="Seed">{(id) => <Input id={id} type="number" value={g.seed} onChange={(e) => set(i, { seed: Number(e.target.value) || 1 })} />}</Field>
